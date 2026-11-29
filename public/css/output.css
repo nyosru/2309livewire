@@ -4059,6 +4059,10 @@ select {
   font-size: 12px;
 }
 
+.text-\[18px\] {
+  font-size: 18px;
+}
+
 .text-\[1rem\] {
   font-size: 1rem;
 }
@@ -4094,6 +4098,14 @@ select {
 .text-xs {
   font-size: 0.75rem;
   line-height: 1rem;
+}
+
+.text-\[4rem\] {
+  font-size: 4rem;
+}
+
+.text-\[3rem\] {
+  font-size: 3rem;
 }
 
 .font-black {
@@ -4193,6 +4205,11 @@ select {
   color: rgb(4 34 116 / var(--tw-text-opacity, 1));
 }
 
+.text-\[\#64726d\] {
+  --tw-text-opacity: 1;
+  color: rgb(100 114 109 / var(--tw-text-opacity, 1));
+}
+
 .text-\[\#c2c7d0\] {
   --tw-text-opacity: 1;
   color: rgb(194 199 208 / var(--tw-text-opacity, 1));
@@ -4211,6 +4228,10 @@ select {
 .text-\[rgb\(118\2c 11\%\2c 25\%\)\] {
   --tw-text-opacity: 1;
   color: rgb(118 11% 25% / var(--tw-text-opacity, 1));
+}
+
+.text-\[var\(--muted\)\] {
+  color: var(--muted);
 }
 
 .text-black {
@@ -4488,6 +4509,10 @@ select {
 .text-yellow-800 {
   --tw-text-opacity: 1;
   color: rgb(133 77 14 / var(--tw-text-opacity, 1));
+}
+
+.text-\[var\(--primary\)\] {
+  color: var(--primary);
 }
 
 .underline {
@@ -6653,6 +6678,10 @@ select {
 }
 
 @media (min-width: 1280px) {
+  .xl\:w-1\/2 {
+    width: 50%;
+  }
+
   .xl\:w-10\/12 {
     width: 83.333333%;
   }
