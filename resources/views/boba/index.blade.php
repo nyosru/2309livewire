@@ -202,7 +202,14 @@
     </section>
 
     <div class="ticker" aria-hidden="true">
-        <span>ВНИМАНИЕ К СЕБЕ</span><b>✳</b><span>БЕРЕЖНЫЙ ДИАЛОГ</span><b>✳</b><span>ВАШ ТЕМП</span><b>✳</b><span>НОВЫЙ ВЗГЛЯД</span><b>✳</b>
+        <div class="ticker-track">
+            <div class="ticker-group">
+                <span>ЕСТЬ КОСЯК ?</span><b>✳</b><span>НАХОДИМ</span><b>✳</b><span>ОСОЗНАËТЕ ИЗМЕНИНЯ</span><b>✳</b><span>ПРИНИМАЕТЕ ИЗМЕНИНЯ</span><b>✳</b>
+            </div>
+            <div class="ticker-group">
+                <span>ЕСТЬ КОСЯК ?</span><b>✳</b><span>НАХОДИМ</span><b>✳</b><span>ОСОЗНАËТЕ ИЗМЕНИНЯ</span><b>✳</b><span>ПРИНИМАЕТЕ ИЗМЕНИНЯ</span><b>✳</b>
+            </div>
+        </div>
     </div>
 
     <section class="section service-section" id="services">
@@ -278,9 +285,11 @@
             </article>
         </div>
 
-        <p class="scope-note">Я не работаю с психическими расстройствами, зависимостями и семейной терапией.
-            Гипнотерапия не заменяет помощь врача или психотерапевта. Если вы уже наблюдаетесь у специалиста, сообщите
-            об этом на консультации.</p>
+        <p class="mx-auto w-full md:w-[80%] text-[21px] py-[2rem] text-center
+        m-[26px 0 0] text-[#77827b] line-height-[1.65]
+        ">Я не работаю с&nbsp;психическими расстройствами, зависимостями и&nbsp;семейной терапией.
+            Работа с&nbsp;поправками в&nbsp;психосоматике не&nbsp;заменяет помощь врача или психотерапевта. Если вы уже&nbsp;наблюдаетесь у&nbsp;специалиста, сообщите
+            об&nbsp;этом на&nbsp;консультации.</p>
     </section>
 
     <section class="work-values">
@@ -298,8 +307,16 @@
                 <p class="eyebrow">МОЯ ЦЕЛЬ — РЕЗУЛЬТАТ</p>
                 <h2>Если работа даст результат — буду рад бонусу</h2>
                 <p>Моя цель — чтобы вы на практике заметили изменения и стали в обычной жизни реагировать и вести себя
-                    ближе к тому, как хотите сами. Если по итогам вы сочтёте, что я хорошо выполнил работу и она помогла
+                    как хотите сами. Если по итогам вы сочтёте, что я хорошо выполнил работу и она помогла
                     вам, я планирую получить бонус за результат.</p>
+                    <div class="text-center mt-3" >
+                    <a href="https://www.tinkoff.ru/rm/baklanov.sergey34/i4J5b154" target="_blank"
+                                class="
+{{--                                border border-1 border-gray-800 --}}
+                                bg-gradient-to-tr from-yellow-200 to-yellow-300
+                                underline
+                                p-2 rounded ">Отправить бонус</a>
+                </div>
             </article>
         </div>
     </section>
