@@ -204,10 +204,10 @@
     <div class="ticker" aria-hidden="true">
         <div class="ticker-track">
             <div class="ticker-group">
-                <span>ЕСТЬ КОСЯК ?</span><b>✳</b><span>НАХОДИМ</span><b>✳</b><span>ОСОЗНАËТЕ ИЗМЕНИНЯ</span><b>✳</b><span>ПРИНИМАЕТЕ ИЗМЕНИНЯ</span><b>✳</b>
+                <span>ЕСТЬ КОСЯК ?</span><b>✳</b><span>НАХОДИМ</span><b>✳</b><span>ОСОЗНАËТЕ ИЗМЕНЕНИЯ</span><b>✳</b><span>ПРИНИМАЕТЕ ИЗМЕНИНЯ</span><b>✳</b>
             </div>
             <div class="ticker-group">
-                <span>ЕСТЬ КОСЯК ?</span><b>✳</b><span>НАХОДИМ</span><b>✳</b><span>ОСОЗНАËТЕ ИЗМЕНИНЯ</span><b>✳</b><span>ПРИНИМАЕТЕ ИЗМЕНИНЯ</span><b>✳</b>
+                <span>ЕСТЬ КОСЯК ?</span><b>✳</b><span>НАХОДИМ</span><b>✳</b><span>ОСОЗНАËТЕ ИЗМЕНЕНИЯ</span><b>✳</b><span>ПРИНИМАЕТЕ ИЗМЕНИНЯ</span><b>✳</b>
             </div>
         </div>
     </div>
