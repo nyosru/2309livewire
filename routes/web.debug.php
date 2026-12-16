@@ -13,247 +13,347 @@
 
 if (config('app.debug')) {
     Route::get('/debug/domains', function () {
-        $categories = [
-            /* ---------- Вкусняки (vkusno) ---------- */
-            'vkusno' => [
-                'label' => 'Вкусняки (vkusno)',
-                'items' => [
-                    ['value' => 'vkusno.local',        'env' => 'local', 'file' => 'routes/web.vkusno.php', 'note' => 'локальный'],
-                    ['value' => 'xn--72-dlcqkkbw9at8k.xn--p1ai', 'env' => 'prod', 'file' => 'routes/web.vkusno.php', 'note' => 'продакшн (punycode, "vkusno72")'],
-                    ['value' => 'xn--72-dlcyjau5ar6c5d.xn--p1ai', 'env' => 'prod', 'file' => 'routes/web.vkusno.php', 'note' => 'простой IDN → 301-редирект на xn--72-dlcqkkbw9at8k.xn--p1ai'],
-                ],
-            ],
+        $routeFiles = collect(glob(base_path('routes/*.php')))
+            ->sort()
+            ->values();
 
-            /* ---------- Цеп-кафа (cfa) ---------- */
-            'cfa' => [
-                'label' => 'Cfa (кафе)',
-                'items' => [
-                    ['value' => 'cfa.local',              'env' => 'local', 'file' => 'routes/web.cfa.php', 'note' => 'локальный'],
-                    ['value' => 'cfa-center.ru',          'env' => 'prod', 'file' => 'routes/web.cfa.php', 'note' => 'продакшн'],
-                    ['value' => 'cfa.php-cat.com',        'env' => 'prod', 'file' => 'routes/web.cfa.php', 'note' => 'CFA2 (админка)'],
-                ],
-            ],
+        $localHostPatterns = ['.local', '.lw', '.test', 'localhost', '127.0.0.1'];
 
-            /* ---------- Cals ---------- */
-            'cals' => [
-                'label' => 'Cals (звонки)',
-                'items' => [
-                    ['value' => 'cals.local', 'env' => 'local', 'file' => 'routes/web.cals.php', 'note' => 'локальный'],
-                ],
-            ],
+        $isLocal = static function (string $host) use ($localHostPatterns): bool {
+            foreach ($localHostPatterns as $pattern) {
+                if (str_contains($host, $pattern)) {
+                    return true;
+                }
+            }
 
-            /* ---------- Calls (диктофон) ---------- */
-            'calls' => [
-                'label' => 'Calls (записи диктофона)',
-                'items' => [
-                    ['value' => 'calls.local', 'env' => 'local', 'file' => 'routes/web.calls.php', 'note' => 'локальный, записи из /Volumes/sam1kk/00 запись диктофон'],
-                ],
-            ],
+            return false;
+        };
 
-            /* ---------- Hleb ---------- */
-            'hleb' => [
-                'label' => 'Hleb (хлебная)',
-                'items' => [
-                    ['value' => 'hleb.local',          'env' => 'local', 'file' => 'routes/web.hleb.php', 'note' => 'локальный'],
-                    ['value' => 'xn--80ablnmob2dxa6f.xn--p1ai', 'env' => 'prod', 'file' => 'routes/web.hleb.php', 'note' => 'продакшн (punycode)'],
-                    ['value' => 'хлебничная.рф',        'env' => 'prod', 'file' => 'routes/web.hleb.php', 'note' => 'продакшн (IDN)'],
-                ],
-            ],
+        $labelForFile = static function (string $file): string {
+            $name = basename($file, '.php');
+            $name = preg_replace('/^web\./', '', $name);
+            $name = preg_replace('/^api\./', 'api.', $name);
 
-            /* ---------- Dzudo ---------- */
-            'dzudo' => [
-                'label' => 'Dzudo (дзюдо)',
-                'items' => [
-                    ['value' => 'dzudo.local',            'env' => 'local', 'file' => 'routes/web.dzudo.php', 'note' => 'локальный'],
-                    ['value' => 'ЦентрДзюдо.рф',          'env' => 'prod', 'file' => 'routes/web.dzudo.php', 'note' => 'продакшн (IDN)'],
-                    ['value' => 'xn--d1aabj2ajkp7a5f.xn--p1ai', 'env' => 'prod', 'file' => 'routes/web.dzudo.php', 'note' => 'продакшн (punycode)'],
-                ],
-            ],
+            return $name === 'web' ? 'web.php (misc)' : $name;
+        };
 
-            /* ---------- Concept mebel ---------- */
-            'mebel' => [
-                'label' => 'Концепт мебель',
-                'items' => [
-                    ['value' => 'mebel.local',              'env' => 'local', 'file' => 'routes/web.concept-mebel.php', 'note' => 'локальный'],
-                    ['value' => 'xn--90ahabvkdgim7a8b8e.xn--p1ai', 'env' => 'prod', 'file' => 'routes/web.concept-mebel.php', 'note' => 'продакшн (punycode, концепт мебель.рф)'],
-                ],
-            ],
+        $extractQuoted = static function (string $text): array {
+            preg_match_all("/'([^'\\n]+)'|\"([^\"\\n]+)\"/", $text, $m);
+            $out = [];
+            foreach ($m[1] as $i => $single) {
+                $out[] = $single !== '' ? $single : $m[2][$i];
+            }
 
-            /* ---------- Krostu ---------- */
-            'krostu' => [
-                'label' => 'Krostu',
-                'items' => [
-                    ['value' => 'krostu.local', 'env' => 'local', 'file' => 'routes/web.krostu.php', 'note' => 'локальный'],
-                    ['value' => 'krostu.com',   'env' => 'prod', 'file' => 'routes/web.krostu.php', 'note' => 'продакшн'],
-                    ['value' => 'xn--j1aifffg.xn--p1ai', 'env' => 'prod', 'file' => 'routes/web.krostu.php', 'note' => 'продакшн (punycode, кросту.рф)'],
-                ],
-            ],
+            return array_values(array_filter($out, static fn ($v) => $v !== ''));
+        };
 
-            /* ---------- Catcom ---------- */
-            'catcom' => [
-                'label' => 'Katkom (катком)',
-                'items' => [
-                    ['value' => 'catcom.local',     'env' => 'local', 'file' => 'routes/web.catcom.php', 'note' => 'локальный'],
-                    ['value' => 'xn--80atbijw.xn--p1ai', 'env' => 'prod', 'file' => 'routes/web.catcom.php', 'note' => 'продакшн (punycode, катком.рф)'],
-                ],
-            ],
+        $looksLikeDomain = static function (string $value): bool {
+            if ($value === '' || str_contains($value, '/') || str_contains($value, '\\')) {
+                return false;
+            }
+            // ignore obvious non-domain strings
+            if (in_array($value, ['local', 'production', 'testing', 'x', 'index', '127.0.0.1', 'localhost'], true)) {
+                return false;
+            }
 
-            /* ---------- PHP CAT (phpcat) ---------- */
-            'phpcat' => [
-                'label' => 'PHP CAT (основной сайт)',
-                'items' => [
-                    ['value' => 'phpcat.local',      'env' => 'local', 'file' => 'routes/web.phpcat.php', 'note' => 'локальный'],
-                    ['value' => 'php-cat.com',       'env' => 'prod', 'file' => 'routes/web.phpcat.php', 'note' => 'продакшн'],
-                    ['value' => 'seotel.ru',         'env' => 'prod', 'file' => 'routes/web.phpcat.php', 'note' => 'продакшн (alias)'],
-                    ['value' => '1.php-cat.local',   'env' => 'local', 'file' => 'routes/web.phpcat.php', 'note' => 'локальный'],
-                    ['value' => '1.php-cat.com',     'env' => 'prod', 'file' => 'routes/web.phpcat.php', 'note' => 'продакшн'],
-                ],
-            ],
+            return (bool) preg_match('/^(xn--)?[\p{L}\p{N}*.-]+\.[\p{L}\p{N}-]+$/u', $value)
+                || str_contains($value, '.local')
+                || str_contains($value, '.lw')
+                || str_contains($value, '.test');
+        };
 
-            /* ---------- PHP CAT ru ---------- */
-            'phpcatru' => [
-                'label' => 'PHP CAT ru (русская версия)',
-                'items' => [
-                    ['value' => 'phpcatru.local', 'env' => 'local', 'file' => 'routes/web.phpcat_ru.php', 'note' => 'локальный'],
-                    ['value' => 'php-cat.ru',     'env' => 'prod', 'file' => 'routes/web.phpcat_ru.php', 'note' => 'продакшн'],
-                ],
-            ],
+        $add = static function (array &$bucket, string $domain, string $env, string $file, string $note, bool $active) use (&$seen): void {
+            $key = ($active ? 'a' : 'c') . '|' . $domain . '|' . $file;
+            if (isset($seen[$key])) {
+                return;
+            }
+            $seen[$key] = true;
+            $bucket[] = [
+                'value' => $domain,
+                'env' => $env,
+                'file' => $file,
+                'note' => $note,
+            ];
+        };
 
-            /* ---------- Mannik ---------- */
-            'mannik' => [
-                'label' => 'Mannik',
-                'items' => [
-                    ['value' => 'mannik.local',       'env' => 'local', 'file' => 'routes/web.mannik.php', 'note' => 'локальный'],
-                    ['value' => 'xn--80aayihhat9j.xn--p1ai', 'env' => 'prod', 'file' => 'routes/web.mannik.php', 'note' => 'продакшн (punycode, юраманник.рф)'],
-                ],
-            ],
+        $categories = [];
+        $commented = [];
+        $seen = [];
 
-            /* ---------- TTT ---------- */
-            'ttt' => [
-                'label' => 'TTT',
-                'items' => [
-                    ['value' => 'ttt.local',     'env' => 'local', 'file' => 'routes/web.ttt.php', 'note' => 'локальный (или 127.0.0.1 / localhost)'],
-                    ['value' => 'ttt72.ru',      'env' => 'prod', 'file' => 'routes/web.ttt.php', 'note' => 'продакшн (по умолчанию при не-local хосте)'],
-                    ['value' => 'xn--72-qmcaa.xn--p1ai', 'env' => 'prod', 'file' => 'routes/web.ttt.php', 'note' => 'продакшн (punycode, ттт72.рф)'],
-                ],
-            ],
+        foreach ($routeFiles as $path) {
+            $file = 'routes/' . basename($path);
+            $label = $labelForFile($path);
+            $lines = file($path) ?: [];
+            $content = implode('', $lines);
 
-            /* ---------- Afisha ---------- */
-            'afisha' => [
-                'label' => 'Afisha (тюмень)',
-                'items' => [
-                    ['value' => 'afisha.local',       'env' => 'local', 'file' => 'routes/web.afisha.php', 'note' => 'локальный'],
-                    ['value' => 'xn--80aaarrjmj0bg3a3c0dua.xn--p1ai', 'env' => 'prod', 'file' => 'routes/web.afisha.php', 'note' => 'продакшн (punycode, тюменскаяафиша.рф)'],
-                ],
-            ],
+            // Collect domains from variable arrays/assignments used as domain sources.
+            $varDomains = [];
+            if (preg_match_all('/\$(\w*[dD]omains?\w*)\s*=\s*(\[.*?\]);/s', $content, $vm)) {
+                foreach ($vm[1] as $i => $varName) {
+                    $strings = $extractQuoted($vm[2][$i]);
+                    foreach ($strings as $s) {
+                        if ($looksLikeDomain($s)) {
+                            $varDomains[$varName][] = $s;
+                        }
+                    }
+                }
+            }
+            // Scalar domain assignment: $domain = App::environment('local') ? 'a.local' : 'a.com';
+            if (preg_match_all('/\$(domain\w*)\s*=\s*(.+?);/s', $content, $sm)) {
+                foreach ($sm[1] as $i => $varName) {
+                    $expr = $sm[2][$i];
+                    $strings = array_values(array_filter($extractQuoted($expr), static fn ($v) => $looksLikeDomain($v)));
+                    foreach ($strings as $sv) {
+                        $varDomains[$varName][] = $sv;
+                    }
+                }
+            }
+            // Also foreach ([ 'a', 'b' ] as $domain) style lists
+            if (preg_match_all('/foreach\s*\(\s*\[(.*?)\]\s+as\s+(?:\$[^=]+=>\s*)?\$domain/s', $content, $fm)) {
+                foreach ($fm[1] as $block) {
+                    foreach ($extractQuoted($block) as $s) {
+                        if ($looksLikeDomain($s)) {
+                            $varDomains['__foreach__'][] = $s;
+                        }
+                    }
+                }
+            }
+            // foreach (['local' => 'marudi.local', 'production' => '...'] as $environment => $domain)
+            if (preg_match_all('/foreach\s*\(\s*\[(.*?)\]\s+as\s+\$\w+\s*=>\s*\$domain/s', $content, $fm2)) {
+                foreach ($fm2[1] as $block) {
+                    if (preg_match_all("/'([^']+)'\s*=>\s*'([^']+)'|\"([^\"]+)\"\s*=>\s*\"([^\"]+)\"/", $block, $pairs)) {
+                        foreach ($pairs[1] as $pi => $envKey) {
+                            $k = $envKey !== '' ? $envKey : $pairs[3][$pi];
+                            $v = $pairs[2][$pi] !== '' ? $pairs[2][$pi] : $pairs[4][$pi];
+                            if ($looksLikeDomain($v)) {
+                                $env = str_contains($k, 'local') ? 'local' : 'prod';
+                                $varDomains['__foreach_map__'][] = ['value' => $v, 'env' => $env];
+                            }
+                        }
+                    }
+                }
+            }
 
-            /* ---------- Uprav / управлятор ---------- */
-            'uprav' => [
-                'label' => 'Uprav / управлятор.рф',
-                'items' => [
-                    ['value' => 'uprav1.local',                          'env' => 'local', 'file' => 'routes/web.uprav.php', 'note' => 'локальный'],
-                    ['value' => 'xn--80ae1ambgeod9j.xn--p1ai',           'env' => 'prod', 'file' => 'routes/web.uprav.php', 'note' => 'продакшн (punycode, управлятор.рф)'],
-                    ['value' => 'commutator.local',                      'env' => 'local', 'file' => 'routes/web.uprav.php', 'note' => 'локальный (Commutator/коммутатор)'],
-                    ['value' => 'xn--80atgaidonbh.xn--80ae1ambgeod9j.xn--p1ai', 'env' => 'prod', 'file' => 'routes/web.uprav.php', 'note' => 'продакшн (punycode, коммутатор.управлятор.рф)'],
-                ],
-            ],
+            $items = [];
+            $fileCommented = [];
 
-            /* ---------- VK files.php-cat ---------- */
-            'vkfiles' => [
-                'label' => 'VK files.php-cat',
-                'items' => [
-                    ['value' => 'vk.files.php-cat.local', 'env' => 'local', 'file' => 'routes/web.phpcat.files.php', 'note' => 'локальный'],
-                    ['value' => 'vk.files.php-cat.com',  'env' => 'prod', 'file' => 'routes/web.phpcat.files.php', 'note' => 'продакшн'],
-                ],
-            ],
+            $pendingDomainContext = '';
 
-            /* ---------- AR ---------- */
-            'ar' => [
-                'label' => 'AR (ar.php-cat)',
-                'items' => [
-                    ['value' => 'ar.php-cat.local', 'env' => 'local', 'file' => 'routes/web.ar.php', 'note' => 'локальный'],
-                    ['value' => 'ar.php-cat.com',  'env' => 'prod', 'file' => 'routes/web.ar.php', 'note' => 'продакшн'],
-                ],
-            ],
+            foreach ($lines as $lineNo => $rawLine) {
+                $line = rtrim($rawLine);
+                $trimmed = ltrim($line);
+                $isComment = str_starts_with($trimmed, '//');
 
-            /* ---------- Timer (сергейсб) ---------- */
-            'timer' => [
-                'label' => 'Timer (таймер.сергейсб.рф)',
-                'items' => [
-                    ['value' => 'timer.local',          'env' => 'local', 'file' => 'routes/web.timer.php', 'note' => 'локальный'],
-                    ['value' => 'xn--80aklmvh.xn--90adfbu3bff.xn--p1ai', 'env' => 'prod', 'file' => 'routes/web.timer.php', 'note' => 'продакшн (punycode, таймер.сергейсб.рф)'],
-                ],
-            ],
+                // Track multiline context for domain key
+                if (str_contains($line, "'domain'") || str_contains($line, '"domain"') || str_contains($line, 'Route::domain(')) {
+                    $pendingDomainContext = $line;
+                } elseif ($pendingDomainContext !== '' ) {
+                    $pendingDomainContext .= ' ' . $line;
+                    // stop accumulating after we likely finished the expression
+                    if (str_contains($line, ',') || str_contains($line, ');') || str_contains($line, '],')) {
+                        // keep for this iteration below then reset after processing
+                    }
+                } else {
+                    $pendingDomainContext = '';
+                }
 
-            /* ---------- Skidki (сергейсб) ---------- */
-            'skidki' => [
-                'label' => 'Skidki (скидки.сергейсб.рф)',
-                'items' => [
-                    ['value' => 'skidki.local',                                  'env' => 'local', 'file' => 'routes/web.skidki.php', 'note' => 'локальный'],
-                    ['value' => 'xn--d1ahbfc2b.xn--90adfbu3bff.xn--p1ai',      'env' => 'prod', 'file' => 'routes/web.skidki.php', 'note' => 'продакшн (punycode, скидки.сергейсб.рф)'],
-                ],
-            ],
+                $contextLine = $pendingDomainContext !== '' ? $pendingDomainContext : $line;
 
-            /* ---------- STN / news-storage ---------- */
-            'stn' => [
-                'label' => 'STN / news-storage',
-                'items' => [
-                    ['value' => 'stn.local',                   'env' => 'local', 'file' => 'routes/web.stn.php', 'note' => 'локальный'],
-                    ['value' => 'stn.dev.php-cat.com',         'env' => 'prod', 'file' => 'routes/web.stn.php', 'note' => 'продакшн (dev, закомментировано в web.stn.php)'],
-                    ['value' => 'news.local',                  'env' => 'local', 'file' => 'routes/web.stn.php', 'note' => 'локальный (основной news.local)'],
-                    ['value' => 'stn.news',                    'env' => 'local', 'file' => 'routes/web.news_storage.php', 'note' => 'alias / news-storage'],
-                    ['value' => 'news.api.php-cat.ru',         'env' => 'prod', 'file' => 'routes/web.news_storage.php', 'note' => 'продакшн (api)'],
-                    ['value' => 'xn--80aeiaarcmpbmdnb6aghgm9nrc.xn--p1ai', 'env' => 'prod', 'file' => 'routes/web.stn.php', 'note' => 'продакшн (punycode, самыеюменскиеновости.рф)'],
-                ],
-            ],
+                $hasDomain = str_contains($contextLine, "'domain'") || str_contains($contextLine, '"domain"')
+                    || str_contains($contextLine, 'Route::domain(');
 
-            /* ---------- Raal ---------- */
-            'raal' => [
-                'label' => 'Raal (РААЛ)',
-                'items' => [
-                    ['value' => 'raal.local',      'env' => 'local', 'file' => 'routes/web.raal.php', 'note' => 'локальный'],
-                    ['value' => 'xn--80aa7ar.xn--p1ai', 'env' => 'prod', 'file' => 'routes/web.raal.php', 'note' => 'продакшн (punycode, продажаавтоаккумуляторов.рф)'],
-                ],
-            ],
+                // local hosts list (ttt-style) - useful as domains even without domain key on same line
+                $hasLocalHosts = preg_match('/\$localHosts\s*=\s*\[/', $contextLine) === 1;
 
-            /* ---------- Marudi ---------- */
-            'marudi' => [
-                'label' => 'Marudi',
-                'items' => [
-                    ['value' => 'marudi.local',      'env' => 'local', 'file' => 'routes/web.marudi.php', 'note' => 'локальный'],
-                    ['value' => 'xn--80aimnvs.xn--p1ai', 'env' => 'prod', 'file' => 'routes/web.marudi.php', 'note' => 'продакшн (punycode)'],
-                ],
-            ],
+                if (!$hasDomain && !$hasLocalHosts) {
+                    // reset context if it got too long without domain resolution
+                    if (strlen($pendingDomainContext) > 500) {
+                        $pendingDomainContext = '';
+                    }
+                    continue;
+                }
 
-            /* ---------- Gerchik ---------- */
-            'gerchik' => [
-                'label' => 'Gerbchik / гербчик',
-                'items' => [
-                    ['value' => 'gerchick.local', 'env' => 'local', 'file' => 'routes/web.gerchik.php', 'note' => 'локальный (вариант 1)'],
-                    ['value' => 'gerchik.local',  'env' => 'local', 'file' => 'routes/web.gerchik.php', 'note' => 'локальный (вариант 2)'],
-                    ['value' => 'xn--c1aeji2a6b.xn--p1ai', 'env' => 'prod', 'file' => 'routes/web.gerchik.php', 'note' => 'продакшн (punycode)'],
-                ],
-            ],
+                // Resolve domain values
+                $found = [];
 
-            /* ---------- Domainwaiter ---------- */
-            'domainwaiter' => [
-                'label' => 'Domainwaiter',
-                'items' => [
-                    ['value' => 'domainwaiter.lw',      'env' => 'local', 'file' => 'routes/web.domainwaiter.php', 'note' => 'локальный'],
-                    ['value' => 'domainwaiter.com',     'env' => 'prod', 'file' => 'routes/web.domainwaiter.php', 'note' => 'продакшн'],
-                ],
-            ],
+                // Route::domain('literal') or Route::domain(<ternary>)
+                if (preg_match_all("/Route::domain\(\s*'([^']+)'\s*\)|Route::domain\(\s*\"([^\"]+)\"\s*\)/", $contextLine, $dm)) {
+                    foreach ($dm[1] as $i => $v) {
+                        $val = $v !== '' ? $v : $dm[2][$i];
+                        if ($val !== '' && $looksLikeDomain($val)) {
+                            $found[] = ['value' => $val, 'env' => $isLocal($val) ? 'local' : 'prod', 'note' => 'Route::domain()'];
+                        }
+                    }
+                }
+                if (preg_match('/Route::domain\((.+?)\)\s*(?:->|;|\{)/', $contextLine, $dm2)) {
+                    $expr = $dm2[1];
+                    if (str_contains($expr, '?') && str_contains($expr, ':')) {
+                        $domainStrings = array_values(array_filter($extractQuoted($expr), static fn ($s) => $looksLikeDomain($s)));
+                        if (count($domainStrings) >= 2) {
+                            $found[] = ['value' => $domainStrings[0], 'env' => $isLocal($domainStrings[0]) ? 'local' : 'prod', 'note' => 'Route::domain() по условию'];
+                            $found[] = ['value' => $domainStrings[1], 'env' => $isLocal($domainStrings[1]) ? 'local' : 'prod', 'note' => 'Route::domain() по условию'];
+                        }
+                    }
+                }
 
-            /* ---------- Snowkait ---------- */
-            'snowkait' => [
-                'label' => 'Snowkait (снoукайтинг)',
-                'items' => [
-                    ['value' => 'snow.local',  'env' => 'local', 'file' => 'routes/web.php', 'note' => 'локальный'],
-                    ['value' => 'xn--80agoddredzph.xn--p1ai', 'env' => 'prod', 'file' => 'routes/web.php', 'note' => 'продакшн (punycode, snowkait.product_punycode)'],
-                    ['value' => 'сноукайтинг.рф', 'env' => 'prod', 'file' => 'routes/web.php', 'note' => 'продакшн (IDN, snowkait.product_idn)'],
-                ],
-            ],
-        ];
+                // 'domain' => 'literal'
+                if (preg_match("/['\"]domain['\"]\s*=>\s*'([^']+)'/", $contextLine, $m)) {
+                    if ($looksLikeDomain($m[1])) {
+                        $found[] = ['value' => $m[1], 'env' => $isLocal($m[1]) ? 'local' : 'prod', 'note' => ''];
+                    }
+                } elseif (preg_match('/["\']domain["\']\s*=>\s*"([^"]+)"/', $contextLine, $m)) {
+                    if ($looksLikeDomain($m[1])) {
+                        $found[] = ['value' => $m[1], 'env' => $isLocal($m[1]) ? 'local' : 'prod', 'note' => ''];
+                    }
+                }
+
+                // ternary: 'domain' => ( ... ? 'a' : 'b')
+                if (preg_match("/['\"]domain['\"]\s*=>\s*(.+)/s", $contextLine, $m)) {
+                    $expr = $m[1];
+                    if (str_contains($expr, '?') && str_contains($expr, ':')) {
+                        // grab quoted strings in order of appearance in the expression
+                        $strings = $extractQuoted($expr);
+                        // Filter out env names/hosts used as condition values
+                        $domainStrings = array_values(array_filter($strings, static function ($s) use ($looksLikeDomain) {
+                            return $looksLikeDomain($s);
+                        }));
+                        // Special case: request()->getHost() === 'cfa.local' ? 'cfa.local' : 'cfa-center.ru'
+                        // or in_array($requestHost, $localHosts, true) ? $requestHost : 'ttt72.ru'
+                        if (count($domainStrings) >= 2) {
+                            // heuristic: if condition compares to first literal, first is local, second prod
+                            $found[] = ['value' => $domainStrings[0], 'env' => $isLocal($domainStrings[0]) ? 'local' : 'prod', 'note' => 'условие по окружению/хосту'];
+                            $found[] = ['value' => $domainStrings[1], 'env' => $isLocal($domainStrings[1]) ? 'local' : 'prod', 'note' => 'условие по окружению/хосту'];
+                        } elseif (count($domainStrings) === 1) {
+                            // e.g. in_array(...) ? $requestHost : 'ttt72.ru'
+                            $found[] = ['value' => $domainStrings[0], 'env' => $isLocal($domainStrings[0]) ? 'local' : 'prod', 'note' => 'условие по окружению/хосту'];
+                            // also try to pull localHosts values
+                            if (preg_match_all('/\$localHosts\s*=\s*\[(.*?)\]/s', $content, $lh)) {
+                                foreach ($extractQuoted($lh[1][0] ?? '') as $lv) {
+                                    if ($looksLikeDomain($lv)) {
+                                        $found[] = ['value' => $lv, 'env' => 'local', 'note' => 'локальный хост из $localHosts'];
+                                    }
+                                }
+                            }
+                        }
+                    } elseif (preg_match('/\$domain\b/', $expr)) {
+                        // domain comes from variable; handled via varDomains below
+                    }
+                }
+
+                // $localHosts = ['ttt.local', ...] line itself
+                if ($hasLocalHosts && preg_match('/\$localHosts\s*=\s*\[(.*?)\]/', $contextLine, $lhm)) {
+                    foreach ($extractQuoted($lhm[1]) as $lv) {
+                        if ($looksLikeDomain($lv)) {
+                            $found[] = ['value' => $lv, 'env' => 'local', 'note' => 'локальный хост из $localHosts'];
+                        }
+                    }
+                }
+
+                foreach ($found as $item) {
+                    if ($isComment) {
+                        $fileCommented[] = $item;
+                    } else {
+                        $items[] = $item;
+                    }
+                }
+
+                // reset context once we've processed a domain-bearing chunk
+                if ($hasDomain) {
+                    $pendingDomainContext = '';
+                }
+            }
+
+            // Variable-sourced domains (foreach $domain / Route::domain($domain))
+            $usesDomainVar = (bool) preg_match("/['\"]domain['\"]\s*=>\s*\\\$domain\b|Route::domain\(\s*\\\$domain\s*\)/", $content);
+            if ($usesDomainVar) {
+                foreach (($varDomains['__foreach_map__'] ?? []) as $vd) {
+                    $items[] = ['value' => $vd['value'], 'env' => $vd['env'], 'note' => 'из foreach по окружениям'];
+                }
+                foreach (($varDomains['__foreach__'] ?? []) as $vd) {
+                    $items[] = ['value' => $vd, 'env' => $isLocal($vd) ? 'local' : 'prod', 'note' => 'из списка доменов'];
+                }
+                // named vars like $gerchikDomains
+                foreach ($varDomains as $k => $vals) {
+                    if (str_starts_with($k, '__')) {
+                        continue;
+                    }
+                    foreach ($vals as $vd) {
+                        $items[] = ['value' => $vd, 'env' => $isLocal($vd) ? 'local' : 'prod', 'note' => 'из $' . $k];
+                    }
+                }
+            } else {
+                // also include named var domains when Route::domain($domain) used with same var name pattern
+                foreach ($varDomains as $k => $vals) {
+                    if (str_starts_with($k, '__')) {
+                        continue;
+                    }
+                    if (preg_match('/Route::domain\(\s*\$' . preg_quote($k, '/') . '\s*\)/', $content) || preg_match('/foreach\s*\(\s*\$' . preg_quote($k, '/') . '/', $content)) {
+                        foreach ($vals as $vd) {
+                            $items[] = ['value' => $vd, 'env' => $isLocal($vd) ? 'local' : 'prod', 'note' => 'из $' . $k];
+                        }
+                    }
+                }
+                foreach (($varDomains['__foreach_map__'] ?? []) as $vd) {
+                    if (str_contains($content, 'as $environment => $domain') || str_contains($content, 'as $env => $domain')) {
+                        $items[] = ['value' => $vd['value'], 'env' => $vd['env'], 'note' => 'из foreach по окружениям'];
+                    }
+                }
+            }
+
+            // De-dup within file
+            $uniq = [];
+            $finalItems = [];
+            foreach ($items as $it) {
+                $k = $it['value'] . '|' . $it['env'];
+                if (isset($uniq[$k])) {
+                    continue;
+                }
+                $uniq[$k] = true;
+                $finalItems[] = $it + ['file' => $file];
+            }
+
+            $uniqC = [];
+            $finalCommented = [];
+            foreach ($fileCommented as $it) {
+                $k = $it['value'] . '|' . $it['env'];
+                if (isset($uniqC[$k])) {
+                    continue;
+                }
+                $uniqC[$k] = true;
+                $finalCommented[] = $it + ['file' => $file];
+            }
+
+            if ($finalItems) {
+                $categories[$label] = [
+                    'label' => $label . ' (' . $file . ')',
+                    'items' => $finalItems,
+                ];
+            }
+
+            foreach ($finalCommented as $it) {
+                $commented[] = $it;
+            }
+        }
+
+        // De-dup commented globally (skip ones that are already active)
+        $activeKeys = [];
+        foreach ($categories as $cat) {
+            foreach ($cat['items'] as $it) {
+                $activeKeys[$it['value'] . '|' . ($it['file'] ?? '')] = true;
+            }
+        }
+        $seenC = [];
+        $commented = array_values(array_filter($commented, function ($it) use (&$seenC, $activeKeys) {
+            $k = $it['value'] . '|' . ($it['file'] ?? '');
+            if (isset($seenC[$k]) || isset($activeKeys[$k])) {
+                return false;
+            }
+            $seenC[$k] = true;
+
+            return true;
+        }));
+
+        usort($commented, fn ($a, $b) => strcmp($a['value'], $b['value']) ?: strcmp($a['file'] ?? '', $b['file'] ?? ''));
 
         $config = [
             'app.debug' => config('app.debug'),
@@ -262,6 +362,6 @@ if (config('app.debug')) {
             'app.name' => config('app.name'),
         ];
 
-        return view('debug.domains', compact('categories', 'config'));
+        return view('debug.domains', compact('categories', 'config', 'commented'));
     })->name('debug.domains');
 }

@@ -13,22 +13,7 @@ use Illuminate\Support\Str;
 */
 
 $flattened = collect($categories)->flatten(1)->toArray();
-
-$commented = [
-    ['value' => 'управлятор.рф',            'env' => 'prod', 'note' => 'historical; commented in routes/web.php'],
-    ['value' => 'xn--80ae1ambgeod9j.xn--p1ai', 'env' => 'prod', 'note' => 'historical; commented in routes/web.php'],
-    ['value' => 'php-cat.com',               'env' => 'prod', 'note' => 'historical; commented in routes/web.php / web.domainwaiter.php'],
-    ['value' => 'domainwaiter.com',          'env' => 'prod', 'note' => 'historical; commented in routes/web.domainwaiter.php'],
-    ['value' => 'bu72.ru',                   'env' => 'prod', 'note' => 'historical; commented in routes/web.php'],
-    ['value' => 'vk.files.php-cat.com',      'env' => 'prod', 'note' => 'historical; commented in routes/web.php'],
-    ['value' => 'продукты72.рф',             'env' => 'prod', 'note' => 'historical; commented in routes/web.php'],
-    ['value' => 'xn--72-jlcysfhth6f.xn--p1ai', 'env' => 'prod', 'note' => 'historical; commented in routes/web.php'],
-    ['value' => 'приватизациягаража.рф',     'env' => 'prod', 'note' => 'historical; commented in routes/web.php'],
-    ['value' => 'xn--80aaaaahj0aehcc8fojz5e1i.xn--p1ai', 'env' => 'prod', 'note' => 'historical; commented in routes/web.php'],
-    ['value' => 'земельныйкадастр.рф',       'env' => 'prod', 'note' => 'historical; commented in routes/web.php'],
-    ['value' => 'xn--80aalcakqihin5bmo2koa.xn--p1ai', 'env' => 'prod', 'note' => 'historical; commented in routes/web.php'],
-    ['value' => 'livewire.php-cat.com',      'env' => 'prod', 'note' => 'historical; commented in routes/web.uprav.php / web.domainwaiter.php'],
-];
+$commented = $commented ?? [];
 
 $services = [
     ['host' => 'db_mysql',    'port' => '3306', 'role' => 'MySQL (DB_DATABASE=2309livewire, root)', 'note' => 'linke-d container db'],
@@ -130,11 +115,11 @@ $productionDomains = array_values($productionDomains);
     <div class="card">
         <h1>Домены, используемые в контейнере 2309livewire</h1>
         <p class="sub">
-            Список доменов (хостов), зарегистрированных как маршруты в Laravel-приложении
-            (<code>routes/</code>), + сервисы-сопряжения из <code>.env</code>.
-            Каждый домен показан с привязкой к окружению и исходнику.
-            <p class="sub" style="margin-top:6px;">Нажимая на название домена, откроется этот хост в новой вкладке.</p>
+            Список доменов (хостов) собирается автоматически из <code>routes/*.php</code> (активные и закомментированные),
+            + сервисы-сопряжения из <code>.env</code>.
+            Каждый домен показан с привязкой к окружению и исходному файлу.
         </p>
+        <p class="sub" style="margin-top:6px;">Нажимая на название домена, откроется этот хост в новой вкладке.</p>
     </div>
 
     <div class="card">
@@ -146,7 +131,7 @@ $productionDomains = array_values($productionDomains);
                 @foreach($currentDomains as $d)
                 <tr>
                     <td class="mono"><a href="//{{ $d['value'] }}" target="_blank" rel="noopener noreferrer">{{ $d['value'] }}</a></td>
-                    <td>{{ $d['module'] ?? '' }}</td>
+                    <td>{{ $d['module'] ?? '' }}<div style="color:var(--muted);font-size:12px;">{{ $d['file'] ?? '' }}</div></td>
                     <td>{{ $d['note'] ?? '' }}</td>
                 </tr>
                 @endforeach
@@ -166,7 +151,7 @@ $productionDomains = array_values($productionDomains);
                 @foreach($productionDomains as $d)
                 <tr>
                     <td class="mono"><a href="//{{ $d['value'] }}" target="_blank" rel="noopener noreferrer">{{ $d['value'] }}</a></td>
-                    <td>{{ $d['module'] ?? '' }}</td>
+                    <td>{{ $d['module'] ?? '' }}<div style="color:var(--muted);font-size:12px;">{{ $d['file'] ?? '' }}</div></td>
                     <td>{{ $d['note'] ?? '' }}</td>
                 </tr>
                 @endforeach
@@ -179,17 +164,20 @@ $productionDomains = array_values($productionDomains);
 
     <div class="card">
         <h2>Комментарии (исторически заданные, не активны)</h2>
-        <p class="sub" style="margin:0 0 8px;">Домены, встречающиеся в коде, но выключенные комментарием.</p>
+        <p class="sub" style="margin:0 0 8px;">Домены, встречающиеся в коде, но выключенные комментарием. Собираются автоматически из <code>routes/*.php</code>.</p>
         <table>
-            <thead><tr><th>Домен</th><th>Окружение</th><th>Примечание</th></tr></thead>
+            <thead><tr><th>Домен</th><th>Файл</th><th>Примечание</th></tr></thead>
             <tbody>
                 @foreach($commented as $c)
                 <tr>
                     <td class="mono">{{ $c['value'] }}</td>
-                    <td><span class="tag" style="background:#b45309;color:#fff;">hold</span></td>
-                    <td>{{ $c['note'] }}</td>
+                    <td class="mono">{{ $c['file'] ?? '' }}</td>
+                    <td>{{ $c['note'] ?? 'закомментировано в маршрутах' }}</td>
                 </tr>
                 @endforeach
+                @if(!$commented)
+                <tr><td colspan="3">Закомментированных доменов не найдено.</td></tr>
+                @endif
             </tbody>
         </table>
     </div>
@@ -213,9 +201,9 @@ $productionDomains = array_values($productionDomains);
     </div>
 
     <p class="foot">
-        Сгенерировано из <code>routes/</code> Laravel-приложения контейнера 2309livewire.
+        Сгенерировано автоматически из <code>routes/*.php</code> контейнера 2309livewire.
         Динамические домены разрешаются в зависимости от <code>request()->getHost()</code> / окружения, поэтому
-        в таблице показаны как локальные, так и продакшн-варианты.
+        в таблице показаны как локальные, так и продакшн-варианты. Ручной список не используется.
     </p>
 </div>
 </body>

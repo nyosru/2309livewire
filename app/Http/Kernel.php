@@ -66,6 +66,7 @@ class Kernel extends HttpKernel
         'throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class,
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         'raal.admin' => \App\Http\Middleware\EnsureRaalAdmin::class,
+        'hleb.admin' => \App\Http\Middleware\EnsureHlebAdmin::class,
         'stn.api' => \App\Http\Middleware\CheckStnApiKey::class,
     ];
 }

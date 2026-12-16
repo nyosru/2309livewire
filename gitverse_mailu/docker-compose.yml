@@ -1,0 +1,92 @@
+services:
+  front:
+    image: ghcr.io/mailu/nginx:2024.06
+    restart: unless-stopped
+    env_file: mailu.env
+    ports:
+      - "25:25"
+      - "465:465"
+      - "587:587"
+      - "110:110"
+      - "995:995"
+      - "143:143"
+      - "993:993"
+      - "4190:4190"
+    volumes:
+      - ${STORAGE_ROOT}/certs:/certs
+      - ${STORAGE_ROOT}/overrides/nginx:/overrides:ro
+    networks:
+      laravel:
+      mailu:
+        aliases: [front]
+  resolver:
+    image: ghcr.io/mailu/unbound:2024.06
+    restart: unless-stopped
+    env_file: mailu.env
+    networks:
+      mailu:
+        ipv4_address: 192.168.203.254
+  redis:
+    image: redis:alpine
+    restart: unless-stopped
+    volumes:
+      - ${STORAGE_ROOT}/redis:/data
+    depends_on: [resolver]
+    dns: [192.168.203.254]
+    networks: [mailu]
+  admin:
+    image: ghcr.io/mailu/admin:2024.06
+    restart: unless-stopped
+    env_file: mailu.env
+    volumes:
+      - ${STORAGE_ROOT}/data:/data
+      - ${STORAGE_ROOT}/dkim:/dkim
+    depends_on: [redis, resolver]
+    dns: [192.168.203.254]
+    networks: [mailu]
+  imap:
+    image: ghcr.io/mailu/dovecot:2024.06
+    restart: unless-stopped
+    env_file: mailu.env
+    volumes:
+      - ${STORAGE_ROOT}/mail:/mail
+      - ${STORAGE_ROOT}/overrides/dovecot:/overrides:ro
+    depends_on: [redis, resolver]
+    dns: [192.168.203.254]
+    networks: [mailu]
+  smtp:
+    image: ghcr.io/mailu/postfix:2024.06
+    restart: unless-stopped
+    env_file: mailu.env
+    volumes:
+      - ${STORAGE_ROOT}/overrides/postfix:/overrides:ro
+    depends_on: [admin, resolver]
+    dns: [192.168.203.254]
+    networks: [mailu]
+  oletools:
+    image: ghcr.io/mailu/oletools:2024.06
+    restart: unless-stopped
+    networks: [mailu]
+  antivirus:
+    image: clamav/clamav-debian:stable
+    restart: unless-stopped
+    volumes:
+      - ${STORAGE_ROOT}/filter:/var/lib/clamav
+    networks: [mailu]
+  webmail:
+    image: ghcr.io/mailu/webmail:2024.06
+    restart: unless-stopped
+    env_file: mailu.env
+    volumes:
+      - ${STORAGE_ROOT}/webmail:/data
+    depends_on: [imap]
+    networks: [mailu, laravel]
+networks:
+  laravel:
+    external: true
+    name: laravel
+  mailu:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 192.168.203.0/24

@@ -1,0 +1,5 @@
+# Add this site block to the active Caddyfile.
+# Caddy and Mailu front must both be attached to Docker network `laravel`.
+mail.php-cat.com {
+    reverse_proxy front:80
+}

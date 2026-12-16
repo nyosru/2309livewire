@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'admin_password' => env('SECRET_TO_ENTER_HLEB'),
     'source' => 'https://hlebnichnaya.ru',
     'products' => [
         ['id' => 'karavay', 'name' => 'Каравай', 'category' => 'Сытные пироги', 'weight' => '1000 г', 'price' => 700],

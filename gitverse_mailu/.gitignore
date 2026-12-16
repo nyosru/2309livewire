@@ -1,0 +1,8 @@
+mailu/certs/*
+!mailu/certs/.gitkeep
+mailu/data/*
+mailu/dkim/*
+mailu/filter/*
+mailu/mail/*
+mailu/redis/*
+mailu/webmail/*
