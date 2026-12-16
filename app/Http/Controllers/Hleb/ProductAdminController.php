@@ -25,7 +25,7 @@ class ProductAdminController extends Controller
         $request->session()->regenerate();
         $request->session()->put('hleb_admin_authenticated', true);
 
-        return redirect()->route('hleb.0.admin.index');
+        return redirect('/admin/hleb');
     }
 
     public function logout(Request $request)
@@ -33,7 +33,7 @@ class ProductAdminController extends Controller
         $request->session()->forget('hleb_admin_authenticated');
         $request->session()->regenerateToken();
 
-        return redirect()->route('hleb.0.admin.login');
+        return redirect('/admin/hleb/login');
     }
 
     public function index(ProductCatalog $catalog)
