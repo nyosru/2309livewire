@@ -7,16 +7,16 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
-use App\Services\Hleb\ProductCatalog;
+use App\Models\Hleb\Product;
 
 class LandingController extends Controller
 {
-    public function index(ProductCatalog $catalog)
+    public function index()
     {
-        return view('hleb.index', ['products' => $catalog->all()]);
+        return view('hleb.index', ['products' => Product::orderBy('category')->orderBy('name')->get()->toArray()]);
     }
 
-    public function store(Request $request, ProductCatalog $productCatalog)
+    public function store(Request $request)
     {
         if (is_string($request->input('phone'))) {
             $request->merge(['phone' => preg_replace('/[\s()\-]/', '', $request->input('phone'))]);
@@ -31,11 +31,11 @@ class LandingController extends Controller
             'consent' => ['accepted'],
             'website' => ['nullable', 'max:0'],
             'items' => ['required_if:type,order', 'array', 'max:30'],
-            'items.*.id' => ['required', 'distinct', Rule::in(array_column($productCatalog->all(), 'id'))],
+            'items.*.id' => ['required', 'distinct', Rule::in(Product::pluck('id')->all())],
             'items.*.quantity' => ['required', 'integer', 'min:1', 'max:99'],
         ]);
         $items = [];
-        $catalog = collect($productCatalog->all())->keyBy('id');
+        $catalog = Product::all()->keyBy('id');
         if ($data['type'] === 'order') {
             foreach ($data['items'] as $item) {
                 $product = $catalog[$item['id']];

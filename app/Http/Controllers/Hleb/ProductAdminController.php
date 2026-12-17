@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Hleb;
 
 use App\Http\Controllers\Controller;
-use App\Services\Hleb\ProductCatalog;
+use App\Models\Hleb\Product;
 use Illuminate\Http\Request;
 
 class ProductAdminController extends Controller
@@ -36,16 +36,14 @@ class ProductAdminController extends Controller
         return redirect('/admin/hleb/login');
     }
 
-    public function index(ProductCatalog $catalog)
+    public function index()
     {
-        return view('hleb.admin-products', ['products' => $catalog->all()]);
+        return view('hleb.admin-products', ['products' => Product::orderBy('category')->orderBy('name')->get()]);
     }
 
-    public function update(Request $request, string $product, ProductCatalog $catalog)
+    public function update(Request $request, string $product)
     {
-        $products = $catalog->all();
-        $index = collect($products)->search(fn ($item) => $item['id'] === $product);
-        abort_if($index === false, 404);
+        $product = Product::findOrFail($product);
         $data = $request->validate([
             'name' => ['required', 'string', 'max:120'],
             'category' => ['required', 'string', 'max:80'],
@@ -58,18 +56,14 @@ class ProductAdminController extends Controller
             $path = $request->file('photo')->store('hleb/products', 'public');
             $data['image'] = '/storage/'.$path;
         }
-        $products[$index] = array_merge($products[$index], $data);
-        $catalog->save($products);
+        $product->update($data);
 
         return back()->with('status', 'Товар сохранён.');
     }
 
-    public function destroy(string $product, ProductCatalog $catalog)
+    public function destroy(string $product)
     {
-        $products = $catalog->all();
-        $filtered = array_values(array_filter($products, fn ($item) => $item['id'] !== $product));
-        abort_if(count($filtered) === count($products), 404);
-        $catalog->save($filtered);
+        Product::findOrFail($product)->delete();
 
         return back()->with('status', 'Товар удалён из каталога.');
     }
