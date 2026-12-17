@@ -3,6 +3,7 @@
 <head>
     <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <link rel="icon" type="image/svg+xml" href="/hleb/favicon.svg">
     <title>Франшиза «Хлебничная.рф» — своя пекарня</title>
     <meta name="description" content="Условия открытия пекарни, инвестиции, обучение и поддержка партнёров.">
     <meta property="og:type" content="website">

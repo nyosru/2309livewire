@@ -3,6 +3,7 @@
 <head>
     <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <link rel="icon" type="image/svg+xml" href="/hleb/favicon.svg">
     <title>Хлебничная.рф — выпечка с душой. Пекарня и франшиза</title>
     <meta name="description" content="Сытные и сладкие пироги, пицца и выпечка. Выберите любимое и соберите заказ.">
     <meta property="og:type" content="website">
