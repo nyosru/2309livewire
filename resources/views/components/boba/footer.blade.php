@@ -1,8 +1,9 @@
 <footer class="footer">
     <div class="wrap footer-inner">
         <section class="footer-col footer-left" aria-label="Контакты">
-            <a class="brand footer-brand" href="/" aria-label="боба.рф — психосоматика Сергей Бакланов">
-                <span class="brand-oval">боба.рф</span>
+            <a class="brand footer-brand" href="/" aria-label="{{ $host }} — психосоматика Сергей Бакланов">
+{{--                <span class="brand-oval">боба.рф</span>--}}
+                <span class="brand-oval">{{ $host }}</span>
                 <span class="brand-copy"><strong>Сергей Бакланов</strong><small>психосоматика</small></span>
             </a>
 

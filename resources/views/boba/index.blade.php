@@ -5,6 +5,7 @@
     @php
 
         if( isset($_SERVER['HTTP_HOST']) && $_SERVER['HTTP_HOST'] == 'xn--80aba5c.xn--p1ai' ){ $host = 'боба.рф'; }
+        else if( isset($_SERVER['HTTP_HOST']) && $_SERVER['HTTP_HOST'] == 'xn--80ahaef3df4ibx.xn--p1ai' ){ $host = 'дядяСерёжа.рф'; }
 //        elseif( isset($_SERVER['HTTP_HOST']) && $_SERVER['HTTP_HOST'] = 'xn--c1abaeby0cg8jb.xn--p1ai' ){ $host = '{{ $host }}'; }
         else{ $host = 'ДядяСергей.рф'; }
 
@@ -421,7 +422,7 @@
 </noscript>
 <!-- /Yandex.Metrika counter -->
 
-<x-boba.footer/>
+<x-boba.footer host="{{ $host }}" />
 
 <dialog class="consult-dialog" id="consult-dialog" aria-labelledby="dialog-title">
     <div class="dialog-heading">
