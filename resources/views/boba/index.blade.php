@@ -352,7 +352,11 @@
                     как хотите сами. Если по итогам вы сочтёте, что я хорошо выполнил работу и она помогла
                     вам, я планирую получить бонус за результат.</p>
                 <div class="text-center mt-3">
-                    <a href="https://www.tinkoff.ru/rm/baklanov.sergey34/i4J5b154" target="_blank"
+                    <a
+{{--                        href="https://www.tinkoff.ru/rm/baklanov.sergey34/i4J5b154" --}}
+                        href="https://boosty.to/boba777"
+                        target="_blank"
+
                        class="
 {{--                                border border-1 border-gray-800 --}}
                                 bg-gradient-to-tr from-yellow-200 to-yellow-300
