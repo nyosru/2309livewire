@@ -76,5 +76,5 @@ $allowedDomains = [
 Route::domain('xn--80ahaef3df4ibx.xn--p1ai')->name('boba.')->group($boba);
 
 foreach( $allowedDomains as $i => $d ) {
-    Route::domain('xn--80ahaef3df4ibx.xn--p1ai')->name('boba.'.$i.'.')->group($boba);
+    Route::domain($d)->name('boba.'.$i.'.')->group($boba);
 }
