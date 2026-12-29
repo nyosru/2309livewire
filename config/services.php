@@ -78,6 +78,10 @@ return [
         'admin_password' => env('PASS_FOR_RAAL'),
     ],
 
+    'boba' => [
+        'admin_password' => env('BOBA_ADMIN_PASSWORD'),
+    ],
+
     'gigachat' => [
         'client_id' => env('GIGACHAT_CLIENT_ID'),
         'client_secret' => env('GIGACHAT_CLIENT_SECRET'),

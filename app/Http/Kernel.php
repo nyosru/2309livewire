@@ -67,6 +67,7 @@ class Kernel extends HttpKernel
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         'raal.admin' => \App\Http\Middleware\EnsureRaalAdmin::class,
         'hleb.admin' => \App\Http\Middleware\EnsureHlebAdmin::class,
+        'boba.admin' => \App\Http\Middleware\EnsureBobaAdmin::class,
         'stn.api' => \App\Http\Middleware\CheckStnApiKey::class,
     ];
 }

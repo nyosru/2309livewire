@@ -60,6 +60,8 @@
 
 <main id="top">
 
+    <livewire:boba.boba-ad-block/>
+
     @if(session('boba_sent'))
         <div class="notice success" role="status">Спасибо! Заявка отправлена. Я свяжусь с вами по указанному номеру.
         </div>

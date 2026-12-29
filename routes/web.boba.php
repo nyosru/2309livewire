@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Boba\ConsultationController;
 use App\Http\Controllers\Boba\ContactController;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 $boba = function () {
@@ -14,6 +15,45 @@ $boba = function () {
     Route::post('/consultation', [ConsultationController::class, 'store'])
         ->middleware('throttle:5,1')
         ->name('consultation.store');
+
+    // Boba admin auth
+    Route::get('/admin/login', function (Request $request) {
+        if ($request->session()->get('boba_admin_authenticated') === true) {
+            return redirect()->route('boba.admin.settings');
+        }
+
+        return view('boba.admin.login');
+    })->name('admin.login');
+
+    Route::post('/admin/login', function (Request $request) {
+        $request->validate(['password' => ['required', 'string']]);
+
+        $configuredPassword = (string) config('services.boba.admin_password');
+
+        if ($configuredPassword === '') {
+            return back()->withErrors(['password' => 'Пароль администратора не настроен.'])->onlyInput();
+        }
+
+        if (! hash_equals($configuredPassword, (string) $request->input('password'))) {
+            return back()->withErrors(['password' => 'Неверный пароль.'])->onlyInput();
+        }
+
+        $request->session()->regenerate();
+        $request->session()->put('boba_admin_authenticated', true);
+
+        return redirect()->intended(route('boba.admin.settings'));
+    })->middleware('throttle:5,1')->name('admin.login.submit');
+
+    Route::middleware('boba.admin')->group(function () {
+        Route::get('/admin', fn () => redirect()->route('boba.admin.settings'))->name('admin.index');
+        Route::get('/admin/settings', \App\Livewire\Boba\BobaAdSettings::class)->name('admin.settings');
+        Route::post('/admin/logout', function (Request $request) {
+            $request->session()->forget('boba_admin_authenticated');
+            $request->session()->regenerateToken();
+
+            return redirect()->route('boba.admin.login');
+        })->name('admin.logout');
+    });
 };
 
 
