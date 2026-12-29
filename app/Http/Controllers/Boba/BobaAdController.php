@@ -28,6 +28,8 @@ class BobaAdController
     public function store(): RedirectResponse
     {
         $data = $this->validated(request());
+        $data['ad_show_link'] = request()->boolean('ad_show_link');
+        $data['is_active'] = request()->boolean('is_active');
         $ad = BobaAd::create($data);
         $this->handleImageUpload(request(), $ad);
 
@@ -42,6 +44,8 @@ class BobaAdController
     public function update(BobaAd $ad): RedirectResponse
     {
         $data = $this->validated(request());
+        $data['ad_show_link'] = request()->boolean('ad_show_link');
+        $data['is_active'] = request()->boolean('is_active');
         $ad->update($data);
         $this->handleImageUpload(request(), $ad);
 

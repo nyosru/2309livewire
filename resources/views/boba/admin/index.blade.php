@@ -17,9 +17,9 @@
         @forelse($ads as $ad)
             <article class="boba-admin-card {{ $ad->is_active ? '' : 'is-hidden' }}">
                 <div class="boba-admin-card-main">
-                    @if($ad->ad_image)
+                    @if($ad->ad_image_path)
                         <div class="boba-admin-card-image">
-                            <img src="{{ asset($ad->ad_image) }}" alt="">
+                            <img src="{{ asset($ad->ad_image_path) }}" alt="">
                         </div>
                     @endif
                     <div class="boba-admin-card-body">

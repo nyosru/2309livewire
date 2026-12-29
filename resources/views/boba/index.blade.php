@@ -77,7 +77,7 @@
                     <div class="promo-details">
                         <h2>{{ $ad->ad_name }}</h2>
                         <p>{{ $ad->ad_description }}</p>
-                        @if($ad->ad_show_link && $ad->ad_link)
+                        @if($ad->ad_show_link)
                         <button class="button promo-cta" type="button" data-consult="{{ $ad->ad_name }}">Записаться
                             <span>↗</span></button>
                         @endif
