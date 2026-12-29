@@ -68,7 +68,11 @@ $boba = function () {
 };
 
 
-$mainDomain = app()->environment('local', 'testing')
+$currentHost = request()->getHost();
+$isLocalHost = in_array($currentHost, ['boba.local', 'localhost', '127.0.0.1'], true)
+    || str_ends_with($currentHost, '.local');
+
+$mainDomain = $isLocalHost
     ? 'boba.local'
     : 'xn--80ahaef3df4ibx.xn--p1ai'; // дядясерёжа.рф
 
