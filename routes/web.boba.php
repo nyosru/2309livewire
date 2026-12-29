@@ -64,7 +64,7 @@ $boba = function () {
 
 
 // Проверяем текущий домен и используем только его
-$currentDomain = request()->getHost();
+//$currentDomain = request()->getHost();
 $allowedDomains = [
     'boba.local',
     'боба.рф', 'xn--80aba5c.xn--p1ai',
@@ -73,6 +73,8 @@ $allowedDomains = [
     'xn--80ahaef3df4ibx.xn--p1ai',
 ];
 
-if (in_array($currentDomain, $allowedDomains, true)) {
-    Route::domain($currentDomain)->name('boba.')->group($boba);
+Route::domain('xn--80ahaef3df4ibx.xn--p1ai')->name('boba.')->group($boba);
+
+foreach( $allowedDomains as $i => $d ) {
+    Route::domain('xn--80ahaef3df4ibx.xn--p1ai')->name('boba.'.$i.'.')->group($boba);
 }
