@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Boba;
 
 use App\Models\BobaAd;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class BobaAdController
@@ -27,8 +28,8 @@ class BobaAdController
     public function store(): RedirectResponse
     {
         $data = $this->validated(request());
-
-        BobaAd::create($data);
+        $ad = BobaAd::create($data);
+        $this->handleImageUpload(request(), $ad);
 
         return redirect()->route('boba.admin.index')->with('success', 'Рекламный блок добавлен.');
     }
@@ -42,6 +43,7 @@ class BobaAdController
     {
         $data = $this->validated(request());
         $ad->update($data);
+        $this->handleImageUpload(request(), $ad);
 
         return back()->with('success', 'Изменения сохранены.');
     }
@@ -55,6 +57,9 @@ class BobaAdController
 
     public function destroy(BobaAd $ad): RedirectResponse
     {
+        if ($ad->ad_image_path) {
+            Storage::disk('public')->delete(str_replace('/storage/', '', $ad->ad_image_path));
+        }
         $ad->delete();
 
         return redirect()->route('boba.admin.index')->with('success', 'Рекламный блок удалён.');
@@ -66,10 +71,22 @@ class BobaAdController
             'ad_name' => ['nullable', 'string', 'max:200'],
             'ad_description' => ['nullable', 'string', 'max:2000'],
             'ad_image_path' => ['nullable', 'string', 'max:255'],
+            'new_image' => ['nullable', 'image', 'max:6144'],
             'ad_link' => ['nullable', 'url', 'max:500'],
             'ad_show_link' => ['nullable', 'boolean'],
             'is_active' => ['nullable', 'boolean'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
         ]);
+    }
+
+    private function handleImageUpload($request, $ad): void
+    {
+        if ($request->file('new_image')) {
+            if ($ad->ad_image_path) {
+                Storage::disk('public')->delete(str_replace('/storage/', '', $ad->ad_image_path));
+            }
+            $path = $request->file('new_image')->store('boba/ads', 'public');
+            $ad->update(['ad_image_path' => 'storage/' . $path]);
+        }
     }
 }
