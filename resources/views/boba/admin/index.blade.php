@@ -6,7 +6,7 @@
 <div class="boba-admin">
     <div class="boba-admin-header">
         <h1>Рекламные блоки</h1>
-        <a href="{{ route('boba.admin.create') }}" class="boba-admin-add-btn">＋ Добавить</a>
+        <a href="{{ '/admin/create' }}" class="boba-admin-add-btn">＋ Добавить</a>
     </div>
 
     @if(session('success'))
@@ -41,14 +41,14 @@
                     </div>
                 </div>
                 <div class="boba-admin-card-actions">
-                    <a href="{{ route('boba.admin.edit', $ad) }}" class="boba-admin-btn">Редактировать</a>
-                    <form action="{{ route('boba.admin.toggle', $ad) }}" method="post">
+                    <a href="{{ '/admin/'.$ad->id.'/edit' }}" class="boba-admin-btn">Редактировать</a>
+                    <form action="{{ '/admin/'.$ad->id.'/toggle' }}" method="post">
                         @csrf @method('PATCH')
                         <button type="submit" class="boba-admin-btn {{ $ad->is_active ? 'boba-admin-btn-secondary' : 'boba-admin-btn-primary' }}">
                             {{ $ad->is_active ? 'Скрыть' : 'Показать' }}
                         </button>
                     </form>
-                    <form action="{{ route('boba.admin.destroy', $ad) }}" method="post" onsubmit="return confirm('Удалить блок «{{ addslashes($ad->ad_name ?? '') }}»?')">
+                    <form action="{{ '/admin/'.$ad->id }}" method="post" onsubmit="return confirm('Удалить блок «{{ addslashes($ad->ad_name ?? '') }}»?')">
                         @csrf @method('DELETE')
                         <button type="submit" class="boba-admin-btn boba-admin-btn-danger">Удалить</button>
                     </form>
@@ -58,7 +58,7 @@
             <div class="boba-admin-empty">
                 <h2>Рекламных блоков пока нет</h2>
                 <p>Добавьте первый блок — он появится на сайте.</p>
-                <a href="{{ route('boba.admin.create') }}" class="boba-admin-btn boba-admin-btn-primary">＋ Добавить блок</a>
+                <a href="{{ '/admin/create' }}" class="boba-admin-btn boba-admin-btn-primary">＋ Добавить блок</a>
             </div>
         @endforelse
     </div>

@@ -22,7 +22,7 @@ $boba = function () {
     // Boba admin auth
     Route::get('/admin/login', function (Request $request) {
         if ($request->session()->get('boba_admin_authenticated') === true) {
-            return redirect()->route('boba.admin.index');
+            return redirect()->away('/admin');
         }
 
         return view('boba.admin.login');
@@ -44,7 +44,9 @@ $boba = function () {
         $request->session()->regenerate();
         $request->session()->put('boba_admin_authenticated', true);
 
-        return redirect()->intended(route('boba.admin.index'));
+        $intended = $request->session()->pull('url.intended', '/admin');
+
+        return redirect()->away($intended);
     })->middleware('throttle:5,1')->name('admin.login.submit');
 
     Route::middleware('boba.admin')->group(function () {
@@ -61,7 +63,7 @@ $boba = function () {
             $request->session()->forget('boba_admin_authenticated');
             $request->session()->regenerateToken();
 
-            return redirect()->route('boba.admin.login');
+            return redirect()->away('/admin/login');
         })->name('admin.logout');
 
     });

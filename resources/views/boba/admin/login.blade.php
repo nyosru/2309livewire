@@ -71,7 +71,7 @@
 <div class="login-card">
     <h1>Вход в&nbsp;админку</h1>
     <p>Управление рекламным блоком сайта боба</p>
-    <form action="{{ route('boba.admin.login.submit') }}" method="post">
+    <form action="{{ '/admin/login' }}" method="post">
         @csrf
         <label for="password">Пароль</label>
         <input id="password" type="password" name="password" autocomplete="current-password" required autofocus>

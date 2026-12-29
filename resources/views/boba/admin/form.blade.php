@@ -6,14 +6,14 @@
 <div class="boba-admin">
     <div class="boba-admin-header">
         <h1>{{ $ad->exists ? 'Редактировать блок' : 'Добавить блок' }}</h1>
-        <a href="{{ route('boba.admin.index') }}" class="boba-admin-logout">← Назад</a>
+        <a href="{{ '/admin' }}" class="boba-admin-logout">← Назад</a>
     </div>
 
     @if(session('success'))
         <div class="boba-admin-success">{{ session('success') }}</div>
     @endif
 
-    <form action="{{ $ad->exists ? route('boba.admin.update', $ad) : route('boba.admin.store') }}"
+    <form action="{{ $ad->exists ? '/admin/'.$ad->id : '/admin' }}"
           method="post" enctype="multipart/form-data" class="boba-admin-form">
         @csrf
         @if($ad->exists) @method('PUT') @endif

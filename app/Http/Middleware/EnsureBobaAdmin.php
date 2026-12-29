@@ -11,9 +11,9 @@ class EnsureBobaAdmin
     public function handle(Request $request, Closure $next): Response
     {
         if ($request->session()->get('boba_admin_authenticated') !== true) {
-            $request->session()->put('url.intended', $request->fullUrl());
+            $request->session()->put('url.intended', $request->getRequestUri());
 
-            return redirect()->route('boba.admin.login');
+            return redirect()->away('/admin/login');
         }
 
         return $next($request);

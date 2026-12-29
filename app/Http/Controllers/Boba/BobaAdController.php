@@ -31,7 +31,7 @@ class BobaAdController
         $ad = BobaAd::create($data);
         $this->handleImageUpload(request(), $ad);
 
-        return redirect()->route('boba.admin.index')->with('success', 'Рекламный блок добавлен.');
+        return redirect()->away('/admin')->with('success', 'Рекламный блок добавлен.');
     }
 
     public function edit(BobaAd $ad): View
@@ -62,7 +62,7 @@ class BobaAdController
         }
         $ad->delete();
 
-        return redirect()->route('boba.admin.index')->with('success', 'Рекламный блок удалён.');
+        return redirect()->away('/admin')->with('success', 'Рекламный блок удалён.');
     }
 
     private function validated($request): array

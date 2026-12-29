@@ -1,7 +1,7 @@
 <div class="boba-admin">
     <div class="boba-admin-header">
         <h1>Рекламный блок</h1>
-        <a href="{{ route('boba.admin.logout') }}" class="boba-admin-logout">Выйти</a>
+        <a href="{{ '/admin/logout' }}" class="boba-admin-logout">Выйти</a>
     </div>
 
     @if($successMessage)
