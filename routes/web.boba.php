@@ -70,7 +70,7 @@ $allowedDomains = [
     'боба.рф', 'xn--80aba5c.xn--p1ai',
     'дядясергей.рф', 'xn--c1abaeby0cg8jb.xn--p1ai',
     'дядясережа.рф', 'xn--80ahaeag2eg8jb.xn--p1ai',
-    'xn--80ahaef3df4ibx.xn--p1ai',
+//    'xn--80ahaef3df4ibx.xn--p1ai',
 ];
 
 Route::domain('xn--80ahaef3df4ibx.xn--p1ai')->name('boba.')->group($boba);
