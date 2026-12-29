@@ -17,10 +17,12 @@ $boba = function () {
         ->middleware('throttle:5,1')
         ->name('consultation.store');
 
+
+
     // Boba admin auth
     Route::get('/admin/login', function (Request $request) {
         if ($request->session()->get('boba_admin_authenticated') === true) {
-            return redirect()->route('boba.admin.settings');
+            return redirect()->route('boba.admin.index');
         }
 
         return view('boba.admin.login');
@@ -42,13 +44,15 @@ $boba = function () {
         $request->session()->regenerate();
         $request->session()->put('boba_admin_authenticated', true);
 
-        return redirect()->intended(route('boba.admin.settings'));
+        return redirect()->intended(route('boba.admin.index'));
     })->middleware('throttle:5,1')->name('admin.login.submit');
 
     Route::middleware('boba.admin')->group(function () {
+
         Route::get('/admin', [BobaAdController::class, 'index'])->name('admin.index');
         Route::get('/admin/create', [BobaAdController::class, 'create'])->name('admin.create');
         Route::post('/admin', [BobaAdController::class, 'store'])->name('admin.store');
+
         Route::get('/admin/{ad}/edit', [BobaAdController::class, 'edit'])->name('admin.edit');
         Route::put('/admin/{ad}', [BobaAdController::class, 'update'])->name('admin.update');
         Route::patch('/admin/{ad}/toggle', [BobaAdController::class, 'toggleVisibility'])->name('admin.toggle');
@@ -59,22 +63,25 @@ $boba = function () {
 
             return redirect()->route('boba.admin.login');
         })->name('admin.logout');
+
     });
 };
 
 
-// Проверяем текущий домен и используем только его
-//$currentDomain = request()->getHost();
-$allowedDomains = [
-    'boba.local',
+$mainDomain = app()->environment('local', 'testing')
+    ? 'boba.local'
+    : 'xn--80ahaef3df4ibx.xn--p1ai'; // дядясерёжа.рф
+
+Route::domain($mainDomain)->name('boba.')->group($boba);
+
+$aliasDomains = [
     'боба.рф', 'xn--80aba5c.xn--p1ai',
     'дядясергей.рф', 'xn--c1abaeby0cg8jb.xn--p1ai',
     'дядясережа.рф', 'xn--80ahaeag2eg8jb.xn--p1ai',
-//    'xn--80ahaef3df4ibx.xn--p1ai',
 ];
 
-Route::domain('xn--80ahaef3df4ibx.xn--p1ai')->name('boba.')->group($boba);
-
-foreach( $allowedDomains as $i => $d ) {
-    Route::domain($d)->name('boba.'.$i.'.')->group($boba);
+foreach ($aliasDomains as $aliasDomain) {
+    Route::domain($aliasDomain)->get('{any?}', function (Request $request) use ($mainDomain) {
+        return redirect()->away('https://' . $mainDomain . $request->getRequestUri(), 301);
+    })->where('any', '.*');
 }
