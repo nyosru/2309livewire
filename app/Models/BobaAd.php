@@ -9,7 +9,7 @@ class BobaAd extends Model
     protected $fillable = [
         'ad_name',
         'ad_description',
-        'ad_image',
+        'ad_image_path',
         'ad_link',
         'ad_show_link',
         'is_active',

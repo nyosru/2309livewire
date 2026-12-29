@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Boba\BobaAdController;
 use App\Http\Controllers\Boba\ConsultationController;
 use App\Http\Controllers\Boba\ContactController;
 use Illuminate\Http\Request;
@@ -45,8 +46,13 @@ $boba = function () {
     })->middleware('throttle:5,1')->name('admin.login.submit');
 
     Route::middleware('boba.admin')->group(function () {
-        Route::get('/admin', fn () => redirect()->route('boba.admin.settings'))->name('admin.index');
-        Route::get('/admin/settings', \App\Livewire\Boba\BobaAdSettings::class)->name('admin.settings');
+        Route::get('/admin', [BobaAdController::class, 'index'])->name('admin.index');
+        Route::get('/admin/create', [BobaAdController::class, 'create'])->name('admin.create');
+        Route::post('/admin', [BobaAdController::class, 'store'])->name('admin.store');
+        Route::get('/admin/{ad}/edit', [BobaAdController::class, 'edit'])->name('admin.edit');
+        Route::put('/admin/{ad}', [BobaAdController::class, 'update'])->name('admin.update');
+        Route::patch('/admin/{ad}/toggle', [BobaAdController::class, 'toggleVisibility'])->name('admin.toggle');
+        Route::delete('/admin/{ad}', [BobaAdController::class, 'destroy'])->name('admin.destroy');
         Route::post('/admin/logout', function (Request $request) {
             $request->session()->forget('boba_admin_authenticated');
             $request->session()->regenerateToken();
@@ -57,14 +63,16 @@ $boba = function () {
 };
 
 
-// 'дядясерёжа.рф',
-Route::domain('xn--80ahaef3df4ibx.xn--p1ai')->name('boba.')->group($boba);
-
-foreach (['boba.local',
+// Проверяем текущий домен и используем только его
+$currentDomain = request()->getHost();
+$allowedDomains = [
+    'boba.local',
     'боба.рф', 'xn--80aba5c.xn--p1ai',
-    'дядясергей.рф','xn--c1abaeby0cg8jb.xn--p1ai',
-//    'дядясерёжа.рф','xn--80ahaef3df4ibx.xn--p1ai',
-    'дядясережа.рф', 'xn--80ahaeag2eg8jb.xn--p1ai'
-    ] as $index => $domain) {
-    Route::domain($domain)->name('boba.'.$index.'.')->group($boba);
+    'дядясергей.рф', 'xn--c1abaeby0cg8jb.xn--p1ai',
+    'дядясережа.рф', 'xn--80ahaeag2eg8jb.xn--p1ai',
+    'xn--80ahaef3df4ibx.xn--p1ai',
+];
+
+if (in_array($currentDomain, $allowedDomains, true)) {
+    Route::domain($currentDomain)->name('boba.')->group($boba);
 }

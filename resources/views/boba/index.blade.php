@@ -60,8 +60,6 @@
 
 <main id="top">
 
-    <livewire:boba.boba-ad-block/>
-
     @if(session('boba_sent'))
         <div class="notice success" role="status">Спасибо! Заявка отправлена. Я свяжусь с вами по указанному номеру.
         </div>
@@ -72,138 +70,35 @@
     <section class="service-promo wrap" aria-label="Направления работы" aria-roledescription="карусель"
              data-promo-carousel>
         <div class="promo-viewport ">
-            <article class="promo-slide is-active" data-promo-slide aria-hidden="false">
+            @foreach(\App\Models\BobaAd::where('is_active', true)->orderBy('sort_order')->get() as $index => $ad)
+            <article class="promo-slide {{ $index === 0 ? 'is-active' : '' }}" data-promo-slide aria-hidden="{{ $index === 0 ? 'false' : 'true' }}">
                 <div class="promo-copy">
 
                     <div class="promo-details">
-                        <h2>Ощущение нехватки энергии</h2>
-                        <p>Довольно много внутренней энергии забирают мысли когда они нас от чего то защищают в голове (а это только там) а энергия уходит .... поправлю.</p>
-                        <br/>
-                        <button class="button promo-cta" type="button" data-consult="Страхи и фобии">Записаться
+                        <h2>{{ $ad->ad_name }}</h2>
+                        <p>{{ $ad->ad_description }}</p>
+                        @if($ad->ad_show_link && $ad->ad_link)
+                        <button class="button promo-cta" type="button" data-consult="{{ $ad->ad_name }}">Записаться
                             <span>↗</span></button>
+                        @endif
                     </div>
                 </div>
-                <div class="promo-photo" style="--promo-photo:url('/boba/services/fears.webp')"><img class="promo-image"
-                                                                                                     src="/boba/services/fears.webp"
+                @if($ad->ad_image_path)
+                <div class="promo-photo" style="--promo-photo:url('{{ $ad->ad_image_path }}')"><img class="promo-image"
+                                                                                                     src="{{ $ad->ad_image_path }}"
                                                                                                      alt=""
                                                                                                      fetchpriority="high">
                 </div>
+                @endif
             </article>
-
-            <article class="promo-slide is-active" data-promo-slide aria-hidden="false">
-                <div class="promo-copy">
-
-                    <div class="promo-details">
-                        <h2>Страхи и&nbsp;фобии</h2>
-                        <p>Общение, выступления и&nbsp;ситуации, которые вызывают сильное напряжение.</p>
-                        <br/>
-                        <button class="button promo-cta" type="button" data-consult="Страхи и фобии">Записаться
-                            <span>↗</span></button>
-                    </div>
-                </div>
-                <div class="promo-photo" style="--promo-photo:url('/boba/services/confidence.webp')"><img class="promo-image"
-                                                                                                     src="/boba/services/confidence.webp"
-                                                                                                     alt=""
-                                                                                                     fetchpriority="high">
-                </div>
-            </article>
-
-            <article class="promo-slide" data-promo-slide aria-hidden="true" inert>
-                <div class="promo-copy">
-
-                    <div class="promo-details">
-                        <h2>Тревога и&nbsp;стресс</h2>
-                        <p>Беспокойство, напряжение и&nbsp;трудности с&nbsp;расслаблением.</p>
-                        <br/>
-                        <button class="button promo-cta" type="button" data-consult="Тревога и стресс">Записаться <span>↗</span>
-                        </button>
-                    </div>
-                </div>
-                <div class="promo-photo" style="--promo-photo:url('/boba/services/stress.webp')"><img
-                        class="promo-image" src="/boba/services/stress.webp" alt="" loading="lazy"></div>
-            </article>
-            <article class="promo-slide" data-promo-slide aria-hidden="true" inert>
-                <div class="promo-copy">
-
-                    <div class="promo-details"><h2>Эмоции и&nbsp;напряжение</h2>
-                        <p>Скованность и&nbsp;чувства, которым трудно найти выход.</p>   <br/>
-                        <button class="button promo-cta" type="button" data-consult="Эмоции и напряжение">Записаться
-                            <span>↗</span></button>
-                    </div>
-                </div>
-                <div class="promo-photo" style="--promo-photo:url('/boba/services/emotions.webp')"><img
-                        class="promo-image" src="/boba/services/emotions.webp" alt="" loading="lazy"></div>
-            </article>
-            <article class="promo-slide" data-promo-slide aria-hidden="true" inert>
-                <div class="promo-copy">
-                    {{--                    <p class="promo-eyebrow">НАПРАВЛЕНИЕ · 04 / 07</p>--}}
-
-                    <div class="promo-details">
-                        <h2>Уверенность и&nbsp;самооценка</h2>
-                        <p>Неуверенность, самокритика и&nbsp;повторяющиеся сценарии.</p>  <br/>
-                        <button class="button promo-cta" type="button" data-consult="Самооценка и личные стратегии">
-                            Записаться <span>↗</span></button>
-                    </div>
-                </div>
-                <div class="promo-photo" style="--promo-photo:url('/boba/services/confidence.webp')"><img
-                        class="promo-image" src="/boba/services/confidence.webp" alt="" loading="lazy"></div>
-            </article>
-{{--            <article class="promo-slide" data-promo-slide aria-hidden="true" inert>--}}
-{{--                <div class="promo-copy">--}}
-{{--                    --}}{{--                    <p class="promo-eyebrow">НАПРАВЛЕНИЕ · 05 / 07</p>--}}
-
-{{--                    <div class="promo-details">--}}
-{{--                        <h2>Потери и&nbsp;незавершённые истории</h2>--}}
-{{--                        <p>Расставания, обиды и&nbsp;воспоминания, от&nbsp;которых сложно переключиться.</p>  <br/>--}}
-{{--                        <button class="button promo-cta" type="button" data-consult="Потери и незавершённые истории">--}}
-{{--                            Записаться <span>↗</span></button>--}}
-{{--                    </div>--}}
-{{--                </div>--}}
-{{--                <div class="promo-photo" style="--promo-photo:url('/boba/services/loss.webp')"><img class="promo-image"--}}
-{{--                                                                                                    src="/boba/services/loss.webp"--}}
-{{--                                                                                                    alt=""--}}
-{{--                                                                                                    loading="lazy">--}}
-{{--                </div>--}}
-{{--            </article>--}}
-{{--            <article class="promo-slide" data-promo-slide aria-hidden="true" inert>--}}
-{{--                <div class="promo-copy">--}}
-{{--                    --}}{{--                    <p class="promo-eyebrow">НАПРАВЛЕНИЕ · 06 / 07</p>--}}
-
-{{--                    <div class="promo-details">--}}
-{{--                        <h2>Навязчивые мысли и&nbsp;действия</h2>--}}
-{{--                        <p>Повторяющиеся мысли, действия и&nbsp;трудности речи.</p>  <br/>--}}
-{{--                        <button class="button promo-cta" type="button" data-consult="Навязчивые мысли и действия">--}}
-{{--                            Записаться <span>↗</span></button>--}}
-{{--                    </div>--}}
-{{--                </div>--}}
-{{--                <div class="promo-photo" style="--promo-photo:url('/boba/services/thoughts.webp')"><img--}}
-{{--                        class="promo-image" src="/boba/services/thoughts.webp" alt="" loading="lazy"></div>--}}
-{{--            </article>--}}
-{{--            <article class="promo-slide" data-promo-slide aria-hidden="true" inert>--}}
-{{--                <div class="promo-copy">--}}
-
-{{--                    <div class="promo-details">--}}
-{{--                        <h2>Личный и&nbsp;бизнес-коучинг</h2>--}}
-{{--                        <p>Цели, решения, уверенность и&nbsp;продуктивные привычки.</p>  <br/>--}}
-{{--                        <button class="button promo-cta" type="button" data-consult="Личный и бизнес-коучинг">Записаться--}}
-{{--                            <span>↗</span></button>--}}
-{{--                    </div>--}}
-{{--                </div>--}}
-{{--                <div class="promo-photo" style="--promo-photo:url('/boba/services/productivity.webp')"><img--}}
-{{--                        class="promo-image" src="/boba/services/productivity.webp" alt="" loading="lazy"></div>--}}
-{{--            </article>--}}
+            @endforeach
         </div>
         <div class="promo-controls" aria-label="Управление рекламными направлениями">
             <button class="promo-arrow" type="button" data-promo-prev aria-label="Предыдущее направление">←</button>
             <div class="promo-dots">
-                <button class="promo-dot is-active" type="button" data-promo-to="0" aria-label="Показать направление 1"
-                        aria-current="true"></button>
-                <button class="promo-dot" type="button" data-promo-to="1" aria-label="Показать направление 2"></button>
-                <button class="promo-dot" type="button" data-promo-to="2" aria-label="Показать направление 3"></button>
-                <button class="promo-dot" type="button" data-promo-to="3" aria-label="Показать направление 4"></button>
-                <button class="promo-dot" type="button" data-promo-to="4" aria-label="Показать направление 5"></button>
-                <button class="promo-dot" type="button" data-promo-to="5" aria-label="Показать направление 6"></button>
-                <button class="promo-dot" type="button" data-promo-to="6" aria-label="Показать направление 7"></button>
+                @foreach(\App\Models\BobaAd::where('is_active', true)->orderBy('sort_order')->get() as $dotIndex => $dotAd)
+                <button class="promo-dot {{ $dotIndex === 0 ? 'is-active' : '' }}" type="button" data-promo-to="{{ $dotIndex }}" aria-label="Показать направление {{ $dotIndex + 1 }}{{ $dotIndex === 0 ? '" aria-current="true"' : '' }}"></button>
+                @endforeach
             </div>
             <button class="promo-arrow" type="button" data-promo-next aria-label="Следующее направление">→</button>
             <button class="promo-toggle" type="button" data-promo-toggle aria-label="Остановить смену направлений"

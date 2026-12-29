@@ -40,6 +40,7 @@ docker exec 2309livewire php artisan <command>
 - **Route files**: Each sub-site has its own `routes/web.{name}.php`, loaded via `require()` in `routes/web.php`
 - **Custom Blade directives**: `@permission` and `@anyPermission` defined in `AppServiceProvider` — uses Spatie Permission, with hardcoded email bypasses (`1@php-cat.com`, `nyos@rambler.ru`)
 - **SSL verify disabled globally**: `Http::globalOptions(['verify' => false])` in `AppServiceProvider::boot()`
+- **Livewire: данные в компоненте, шаблон только отображает**: всю подготовку данных, фильтрацию, sanitization, вызовы `asset()` и преобразования делай в `mount()` или методах компонента. В Blade-шаблоне используй только готовые переменные и массивы — никаких `@php` с логикой, прямых вызовов БД, `asset()` или `e()` вне компонента.
 
 ## Key dependencies
 

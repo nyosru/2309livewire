@@ -14,6 +14,7 @@ class BobaAdSettings extends Component
     public $ad_name = '';
     public $ad_description = '';
     public $ad_image = '';
+    public $adImagePublicPath = '';
     public $ad_link = '';
     public $ad_show_link = false;
     public $is_active = true;
@@ -27,6 +28,7 @@ class BobaAdSettings extends Component
             $this->ad_name = $ad->ad_name ?? '';
             $this->ad_description = $ad->ad_description ?? '';
             $this->ad_image = $ad->ad_image ?? '';
+            $this->adImagePublicPath = $ad->ad_image ? asset($ad->ad_image) : '';
             $this->ad_link = $ad->ad_link ?? '';
             $this->ad_show_link = $ad->ad_show_link ?? false;
             $this->is_active = $ad->is_active ?? true;
@@ -47,9 +49,10 @@ class BobaAdSettings extends Component
         if ($this->newImage) {
             $path = $this->newImage->store('boba/ads', 'public');
             if ($this->ad_image) {
-                Storage::disk('public')->delete($this->ad_image);
+                Storage::disk('public')->delete(str_replace('/storage/', '', $this->ad_image));
             }
-            $data['ad_image'] = 'storage/' . $path;
+            $this->ad_image = 'storage/' . $path;
+            $this->adImagePublicPath = asset($this->ad_image);
         }
 
         $ad = BobaAd::firstOrCreate([], [
@@ -62,6 +65,7 @@ class BobaAdSettings extends Component
         ]);
 
         $ad->update($data);
+        $this->adImagePublicPath = $ad->ad_image ? asset($ad->ad_image) : '';
 
         $this->successMessage = 'Настройки сохранены.';
         $this->dispatch('flash-message');
@@ -73,6 +77,7 @@ class BobaAdSettings extends Component
             Storage::disk('public')->delete(str_replace('/storage/', '', $this->ad_image));
         }
         $this->ad_image = '';
+        $this->adImagePublicPath = '';
 
         $ad = BobaAd::first();
         if ($ad) {
