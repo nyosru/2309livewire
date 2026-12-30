@@ -65,6 +65,8 @@
     </section>
 </main>
 
-<x-boba.footer />
+<x-boba.footer :host="$host" />
+<x-boba.counter />
+
 </body>
 </html>

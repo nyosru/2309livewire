@@ -198,3 +198,42 @@ margin-top:auto;padding:13px 19px 10px 19px;
     .dialog-heading{padding:25px 21px 0}
     .dialog-body{padding:0 21px 25px}
 }
+
+/* Consultation form page */
+.consultation-page{padding-top:76px;padding-bottom:96px}
+.consultation-page>h1{margin:0 0 28px;font:500 clamp(56px,8vw,96px)/1.05 Manrope,sans-serif;letter-spacing:-.065em;color:var(--ink);text-transform:uppercase}
+.consultation-form{display:grid;gap:20px;max-width:960px}
+.consult-step{padding:30px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.92)}
+.consult-step-number{margin:0 0 7px;color:#71875b;font-size:21px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.consult-step-title{margin:0 0 20px;font:700 clamp(30px,3.6vw,42px)/1.25 Manrope,sans-serif;letter-spacing:-.035em;color:var(--ink)}
+.consult-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.consult-grid>label{display:grid;gap:7px;min-width:0;font-size:22.5px;font-weight:700}
+.consult-grid>label.consult-field-wide{grid-column:1/-1}
+.consult-grid input:not([type=checkbox]):not([type=radio]),.consult-grid textarea{width:100%;min-width:0;padding:13px 14px;border:1px solid #d4ddd2;border-radius:9px;background:#fff;color:var(--ink);font-size:24px;line-height:1.45}
+.consult-grid textarea{resize:vertical}
+.consult-grid input:focus,.consult-grid textarea:focus{outline:3px solid rgba(201,239,131,.55);border-color:#96ae72}
+.consult-field-heading{display:block;font-weight:700}
+.consult-field-question,.consult-field-hint{display:block;color:var(--muted);font-size:21px;font-weight:400;line-height:1.45}
+.consult-service-options{display:grid;gap:10px}
+.consult-service-option{display:flex;align-items:flex-start;gap:12px;padding:16px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer}
+.consult-service-option input{width:18px;height:18px;flex:none;margin:5px 0 0;accent-color:#6f8d4c}
+.consult-service-option span{font-size:22.5px;line-height:1.5}
+.consult-rules{margin:0 0 8px;border:1px solid var(--line);border-radius:12px;background:#f8faf5}
+.consult-rules summary{padding:15px 18px;cursor:pointer;font-size:24px;font-weight:700;color:var(--ink)}
+.consult-rules-body{padding:0 18px 16px;color:#46544d;font-size:21px;line-height:1.6}
+.consult-rules-body p{margin:0 0 12px}
+.consult-rules-body ul{margin:0 0 12px;padding-left:22px}
+.consult-rules-body li{margin:0 0 6px}
+.consult-confirm{margin-top:18px!important}
+@media(max-width:720px){
+    .consultation-page{padding-top:52px;padding-bottom:68px}
+    .consultation-page>h1{font-size:clamp(42px,12vw,64px)}
+    .consult-step{padding:23px 18px}
+    .consult-grid{grid-template-columns:minmax(0,1fr);gap:14px}
+    .consult-service-option span{font-size:21px}
+    .consult-rules summary{font-size:22.5px}
+    .consult-rules-body{font-size:21px}
+}
+.card-link{text-decoration:none}
+.consult-details{display:grid;gap:20px}
+.consult-details[hidden]{display:none!important}

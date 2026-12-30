@@ -32,38 +32,110 @@
     }
 
     const dialog = document.querySelector('#consult-dialog');
-    const dialogBody = dialog.querySelector('.dialog-body');
-    const serviceInput = document.querySelector('#service-input');
-    const discountCheck = document.querySelector('#discount-check');
-    const videoConsent = document.querySelector('#video-consent');
-    const videoConsentRow = document.querySelector('.video-consent');
+    if (dialog) {
+        const dialogBody = dialog.querySelector('.dialog-body');
+        const serviceInput = document.querySelector('#service-input');
+        const discountCheck = document.querySelector('#discount-check');
+        const videoConsent = document.querySelector('#video-consent');
+        const videoConsentRow = document.querySelector('.video-consent');
 
-    document.querySelectorAll('[data-consult]').forEach((button) => {
-        button.addEventListener('click', () => {
-            serviceInput.value = button.dataset.consult || 'Бесплатная консультация';
-            const wantsDiscount = button.dataset.discount === '1';
-            discountCheck.checked = wantsDiscount;
-            videoConsent.checked = false;
-            videoConsentRow.hidden = !wantsDiscount;
-            if (dialogBody) dialogBody.scrollTop = 0;
-            dialog.showModal();
+        document.querySelectorAll('[data-consult]').forEach((button) => {
+            button.addEventListener('click', (event) => {
+                if (button.tagName === 'A') return;
+                event.preventDefault();
+                serviceInput.value = button.dataset.consult || 'Бесплатная консультация';
+                const wantsDiscount = button.dataset.discount === '1';
+                discountCheck.checked = wantsDiscount;
+                videoConsent.checked = false;
+                videoConsentRow.hidden = !wantsDiscount;
+                if (dialogBody) dialogBody.scrollTop = 0;
+                dialog.showModal();
+            });
         });
-    });
 
-    discountCheck.addEventListener('change', () => {
-        videoConsentRow.hidden = !discountCheck.checked;
-        if (!discountCheck.checked) videoConsent.checked = false;
-    });
+        discountCheck.addEventListener('change', () => {
+            videoConsentRow.hidden = !discountCheck.checked;
+            if (!discountCheck.checked) videoConsent.checked = false;
+        });
 
-    // Форма закрывается только крестиком: клик внутри диалога и по фону вокруг него её не скрывает.
-    dialog.querySelectorAll('[data-close]').forEach((button) => button.addEventListener('click', () => dialog.close()));
+        // Форма закрывается только крестиком: клик внутри диалога и по фону вокруг него её не скрывает.
+        dialog.querySelectorAll('[data-close]').forEach((button) => button.addEventListener('click', () => dialog.close()));
 
-    const phone = dialog.querySelector('[name="phone"]');
-    phone.addEventListener('input', () => {
-        phone.setCustomValidity('');
-        const digits = phone.value.replace(/\D/g, '');
-        if (digits.length < 10 || digits.length > 15) phone.setCustomValidity('Введите номер телефона из 10–15 цифр.');
-    });
+        const phone = dialog.querySelector('[name="phone"]');
+        if (phone) {
+            phone.addEventListener('input', () => {
+                phone.setCustomValidity('');
+                const digits = phone.value.replace(/\D/g, '');
+                if (digits.length < 10 || digits.length > 15) phone.setCustomValidity('Введите номер телефона из 10–15 цифр.');
+            });
+        }
+    }
+
+    const consultationForm = document.querySelector('.consultation-form');
+    const consultationDetails = consultationForm?.querySelector('[data-consult-details]');
+    if (consultationForm && consultationDetails) {
+        const serviceFields = [...consultationForm.querySelectorAll('[name="service"]')];
+        const getServiceValue = () => {
+            const select = serviceFields.find((field) => field.tagName === 'SELECT');
+            if (select) return select.value;
+            const checked = serviceFields.find((field) => field.checked);
+            return checked ? checked.value : '';
+        };
+        const toggleDetails = () => {
+            const value = getServiceValue();
+            consultationDetails.hidden = !value || value === 'none';
+        };
+        serviceFields.forEach((field) => field.addEventListener('change', toggleDetails));
+        toggleDetails();
+    }
+
+    // Поддерживает сессию и CSRF-токен, пока пользователь заполняет длинную форму.
+    const keepaliveForm = document.querySelector('[data-form-keepalive]');
+    if (keepaliveForm) {
+        const keepaliveUrl = keepaliveForm.dataset.formKeepalive;
+        const tokenInputs = () => keepaliveForm.querySelectorAll('input[name="_token"]');
+        let lastRefresh = Date.now();
+
+        const refreshFormToken = async () => {
+            lastRefresh = Date.now();
+            try {
+                const response = await fetch(keepaliveUrl, {
+                    method: 'GET',
+                    credentials: 'same-origin',
+                    cache: 'no-store',
+                    headers: {'X-Requested-With': 'XMLHttpRequest'},
+                });
+                if (!response.ok) return;
+                const data = await response.json();
+                if (!data || !data.token) return;
+                tokenInputs().forEach((input) => {
+                    input.value = data.token;
+                });
+                const meta = document.querySelector('meta[name="csrf-token"]');
+                if (meta) meta.setAttribute('content', data.token);
+            } catch (error) {
+                // Следующая попытка произойдёт по таймеру.
+            }
+        };
+
+        window.setInterval(refreshFormToken, 5 * 60 * 1000);
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && Date.now() - lastRefresh > 60 * 1000) {
+                refreshFormToken();
+            }
+        });
+
+        const consultationPhone = keepaliveForm.querySelector('[name="phone"]');
+        if (consultationPhone) {
+            consultationPhone.addEventListener('input', () => {
+                consultationPhone.setCustomValidity('');
+                const digits = consultationPhone.value.replace(/\D/g, '');
+                if (digits.length < 10 || digits.length > 15) {
+                    consultationPhone.setCustomValidity('Введите номер телефона из 10–15 цифр.');
+                }
+            });
+        }
+    }
 
     const carousel = document.querySelector('[data-promo-carousel]');
     if (carousel) {

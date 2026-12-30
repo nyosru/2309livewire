@@ -13,6 +13,8 @@ $boba = function () {
     Route::post('/contacts', [ContactController::class, 'store'])
         ->middleware('throttle:5,1')
         ->name('contacts.store');
+    Route::get('/consultation', [ConsultationController::class, 'create'])->name('consultation');
+    Route::get('/consultation/keepalive', [ConsultationController::class, 'keepAlive'])->name('consultation.keepalive');
     Route::post('/consultation', [ConsultationController::class, 'store'])
         ->middleware('throttle:5,1')
         ->name('consultation.store');

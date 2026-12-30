@@ -54,8 +54,7 @@
         <span class="brand-copy"><strong>Сергей Бакланов</strong><small>психосоматика</small></span></a>
     <nav aria-label="Основная навигация"><a href="#services">Направления</a><a href="#approach">Как проходит
             работа</a></nav>
-    <button class="button button-small" type="button" data-consult="Бесплатная консультация">Записаться <span>↗</span>
-    </button>
+    <a class="button button-small" href="/consultation" data-consult="Бесплатная консультация">Записаться <span>↗</span></a>
 </header>
 
 <main id="top">
@@ -78,8 +77,8 @@
                         <h2>{{ $ad->ad_name }}</h2>
                         <p>{{ $ad->ad_description }}</p>
                         @if($ad->ad_show_link)
-                        <button class="button promo-cta" type="button" data-consult="{{ $ad->ad_name }}">Записаться
-                            <span>↗</span></button>
+                        <a class="button promo-cta" href="/consultation" data-consult="{{ $ad->ad_name }}">Записаться
+                            <span>↗</span></a>
                         @endif
                     </div>
                 </div>
@@ -117,8 +116,8 @@
                 обсудим, может ли психосоматическая работа помочь изменить привычную реакцию. Также можно работать над
                 уверенностью и более продуктивными способами действовать.</p>
             <div class="hero-actions">
-                <button class="button" type="button" data-consult="Бесплатная консультация">Бесплатная консультация
-                    <span>↗</span></button>
+                <a class="button" href="/consultation" data-consult="Бесплатная консультация">Бесплатная консультация
+                    <span>↗</span></a>
                 <a class="under-link" href="#services">Посмотреть направления <span>↓</span></a></div>
             <p class="hero-footnote">Бесплатная консультация — без обязательств. Формат и стоимость дальнейшей работы
                 обсуждаем заранее; результат индивидуален.</p>
@@ -132,10 +131,10 @@
     <div class="ticker" aria-hidden="true">
         <div class="ticker-track">
             <div class="ticker-group">
-                <span>ЕСТЬ КОСЯК ?</span><b>✳</b><span>НАХОДИМ</span><b>✳</b><span>ОСОЗНАËТЕ ИЗМЕНЕНИЯ</span><b>✳</b><span>ПРИНИМАЕТЕ ИЗМЕНИНЯ</span><b>✳</b>
+                <span>ЕСТЬ КОСЯК ?</span><b>✳</b><span>НАХОДИМ</span><b>✳</b><span>ОСОЗНАËТЕ ИЗМЕНЕНИЯ</span><b>✳</b><span>ПРИНИМАЕТЕ ИЗМЕНЕНИЯ</span><b>✳</b>
             </div>
             <div class="ticker-group">
-                <span>ЕСТЬ КОСЯК ?</span><b>✳</b><span>НАХОДИМ</span><b>✳</b><span>ОСОЗНАËТЕ ИЗМЕНЕНИЯ</span><b>✳</b><span>ПРИНИМАЕТЕ ИЗМЕНИНЯ</span><b>✳</b>
+                <span>ЕСТЬ КОСЯК ?</span><b>✳</b><span>НАХОДИМ</span><b>✳</b><span>ОСОЗНАËТЕ ИЗМЕНЕНИЯ</span><b>✳</b><span>ПРИНИМАЕТЕ ИЗМЕНЕНИЯ</span><b>✳</b>
             </div>
         </div>
     </div>
@@ -159,63 +158,63 @@
             <article class="service-card">
                 <div class="service-copy"><h3>Ощущение нехватки энергии</h3>
                     <p>Довольно много внутренней энергии забирают мысли когда они нас от чего то защищают в голове (а это только там) а энергия уходит .... поправлю.</p>
-                    <button class="card-link" type="button" data-consult="Страхи и фобии">Бесплатная консультация <span>↗</span>
-                    </button>
+                    <a class="card-link" href="/consultation" data-consult="Страхи и фобии">Бесплатная консультация <span>↗</span>
+                    </a>
                 </div>
             </article>
             <article class="service-card">
                 <div class="service-copy"><h3>Страхи и фобии</h3>
                     <p>Общение, публичные выступления, поездки, темнота и другие ситуации, которые вызывают сильное
                         напряжение.</p>
-                    <button class="card-link" type="button" data-consult="Страхи и фобии">Бесплатная консультация <span>↗</span>
-                    </button>
+                    <a class="card-link" href="/consultation" data-consult="Страхи и фобии">Бесплатная консультация <span>↗</span>
+                    </a>
                 </div>
             </article>
             <article class="service-card">
                 <div class="service-copy"><h3>Тревога и стресс</h3>
                     <p>Внутреннее беспокойство, напряжение и трудности с расслаблением. Обсудим, что именно запускает
                         тревогу и мешает вам.</p>
-                    <button class="card-link" type="button" data-consult="Тревога и стресс">Бесплатная консультация
-                        <span>↗</span></button>
+                    <a class="card-link" href="/consultation" data-consult="Тревога и стресс">Бесплатная консультация
+                        <span>↗</span></a>
                 </div>
             </article>
             <article class="service-card">
                 <div class="service-copy"><h3>Эмоции и напряжение</h3>
                     <p>Скованность, раздражение, злость и чувства, которым трудно найти выход. Работаем с тем, как они
                         проявляются в жизни.</p>
-                    <button class="card-link" type="button" data-consult="Эмоции и напряжение">Бесплатная консультация
-                        <span>↗</span></button>
+                    <a class="card-link" href="/consultation" data-consult="Эмоции и напряжение">Бесплатная консультация
+                        <span>↗</span></a>
                 </div>
             </article>
 {{--            <article class="service-card">--}}
 {{--                <div class="service-copy"><h3>Самооценка и личные стратегии</h3>--}}
 {{--                    <p>Неуверенность, самокритика и привычные способы действовать, которые мешают в отношениях с собой--}}
 {{--                        и окружающими.</p>--}}
-{{--                    <button class="card-link" type="button" data-consult="Самооценка и личные стратегии">Бесплатная--}}
-{{--                        консультация <span>↗</span></button>--}}
+{{--                    <a class="card-link" href="/consultation" data-consult="Самооценка и личные стратегии">Бесплатная--}}
+{{--                        консультация <span>↗</span></a>--}}
 {{--                </div>--}}
 {{--            </article>--}}
 {{--            <article class="service-card">--}}
 {{--                <div class="service-copy"><h3>Потери и незавершённые истории</h3>--}}
 {{--                    <p>Расставание, обида, воспоминания и повторяющиеся мысли, от которых сложно переключиться.</p>--}}
-{{--                    <button class="card-link" type="button" data-consult="Потери и незавершённые истории">Бесплатная--}}
-{{--                        консультация <span>↗</span></button>--}}
+{{--                    <a class="card-link" href="/consultation" data-consult="Потери и незавершённые истории">Бесплатная--}}
+{{--                        консультация <span>↗</span></a>--}}
 {{--                </div>--}}
 {{--            </article>--}}
 {{--            <article class="service-card">--}}
 {{--                <div class="service-copy"><h3>Навязчивые мысли и действия</h3>--}}
 {{--                    <p>Повторяющиеся мысли и действия, трудности речи, в том числе заикание. На консультации обсудим--}}
 {{--                        подходящий формат помощи.</p>--}}
-{{--                    <button class="card-link" type="button" data-consult="Навязчивые мысли и действия">Бесплатная--}}
-{{--                        консультация <span>↗</span></button>--}}
+{{--                    <a class="card-link" href="/consultation" data-consult="Навязчивые мысли и действия">Бесплатная--}}
+{{--                        консультация <span>↗</span></a>--}}
 {{--                </div>--}}
 {{--            </article>--}}
 {{--            <article class="service-card">--}}
 {{--                <div class="service-copy"><h3>Личный и бизнес-коучинг</h3>--}}
 {{--                    <p>Цели, решения, уверенность и баланс между работой и личной жизнью. Найдём более продуктивные--}}
 {{--                        способы действовать.</p>--}}
-{{--                    <button class="card-link" type="button" data-consult="Личный и бизнес-коучинг">Бесплатная--}}
-{{--                        консультация <span>↗</span></button>--}}
+{{--                    <a class="card-link" href="/consultation" data-consult="Личный и бизнес-коучинг">Бесплатная--}}
+{{--                        консультация <span>↗</span></a>--}}
 {{--                </div>--}}
 {{--            </article>--}}
         </div>
@@ -270,8 +269,8 @@
                 <h2>Как проходит<br><em>знакомство</em></h2>
                 <p class="approach-copy">Бесплатная консультация нужна, чтобы спокойно описать ситуацию, задать вопросы
                     и понять, подойдёт ли вам такой формат работы.</p>
-                <button class="button" type="button" data-consult="Бесплатная консультация">Обсудить мой запрос
-                    <span>↗</span></button>
+                <a class="button" href="/consultation" data-consult="Бесплатная консультация">Обсудить мой запрос
+                    <span>↗</span></a>
             </div>
             <ol class="steps">
                 <li><span>01</span>
@@ -292,81 +291,10 @@
 
 </main>
 
-<!-- Yandex.Metrika counter -->
-<script type="text/javascript">
-    (function (m, e, t, r, i, k, a) {
-        m[i] = m[i] || function () {
-            (m[i].a = m[i].a || []).push(arguments)
-        };
-        m[i].l = 1 * new Date();
-        for (var j = 0; j < document.scripts.length; j++) {
-            if (document.scripts[j].src === r) {
-                return;
-            }
-        }
-        k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(k, a)
-    })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js?id=114487117', 'ym');
-
-    ym(114487117, 'init', {
-        ssr: true,
-        webvisor: true,
-        clickmap: true,
-        ecommerce: "dataLayer",
-        referrer: document.referrer,
-        url: location.href,
-        accurateTrackBounce: true,
-        trackLinks: true
-    });
-</script>
-<noscript>
-    <div><img src="https://mc.yandex.ru/watch/114487117" style="position:absolute; left:-9999px;" alt=""/></div>
-</noscript>
-<!-- /Yandex.Metrika counter -->
-
 <x-boba.footer host="{{ $host }}" />
+<x-boba.counter />
 
-<dialog class="consult-dialog" id="consult-dialog" aria-labelledby="dialog-title">
-    <div class="dialog-heading">
-        <div><p class="eyebrow">БЕСПЛАТНО И БЕЗ ОБЯЗАТЕЛЬСТВ</p>
-            <h2 id="dialog-title">Расскажите<br><em>о запросе</em></h2></div>
-        <button class="close-button" type="button" data-close aria-label="Закрыть форму">×</button>
-    </div>
-    <div class="dialog-body">
-        <p class="dialog-intro">Оставьте номер и&nbsp;коротко опишите ситуацию. Я&nbsp;свяжусь с&nbsp;вами. (мой&nbsp;телефон
-            8-932-472-22-89&nbsp;)</p>
-        <form method="post" action="{{ url('/consultation') }}" id="consult-form">
-            @csrf
-            <input type="hidden" name="service" id="service-input" value="Бесплатная консультация">
-            <label>Телефон<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="22"
-                                 placeholder="+7 (___) ___-__-__" pattern="[+0-9()\s-]{10,22}"></label>
-            <label>Кратко о вашем запросе<textarea name="request" rows="3" required minlength="10" maxlength="2000"
-                                                   placeholder="Что хотелось бы изменить или обсудить?"></textarea></label>
-            <label class="check-row"><input type="checkbox" name="consent" value="1" required><span>Согласен(на), чтобы Сергей связался со мной по этой заявке. Номер и описание запроса будут переданы для обработки заявки.</span></label>
-            <div class="discount-option"><label class="check-row"><input type="checkbox" name="discount" value="1"
-                                                                         id="discount-check"><span>Хочу участвовать в еженедельном розыгрыше скидки 50%.</span></label>
-                <p>Если вы участвуете, для участия потребуется разрешить видеозапись встречи и её использование для
-                    показа и
-                    просмотра.</p><label class="check-row video-consent" hidden><input type="checkbox"
-                                                                                       name="video_consent"
-                                                                                       value="1"
-                                                                                       id="video-consent"><span>Разрешаю видеозапись встречи и её использование для показа и просмотра.</span></label>
-            </div>
-            <label class="honeypot" aria-hidden="true">Сайт<input name="website" tabindex="-1"
-                                                                  autocomplete="off"></label>
-            @if($errors->any())
-                <div class="form-errors" role="alert">@foreach($errors->all() as $error)
-                        <p>{{ $error }}</p>
-                    @endforeach</div>
-            @endif
-            <button class="button submit-button" type="submit">Отправить заявку <span>↗</span></button>
-            <small class="form-note">Нажимая «Отправить», вы соглашаетесь на использование данных только для ответа на
-                эту
-                заявку.</small>
-        </form>
-    </div>
-</dialog>
-@if($errors->any())
-    <script>window.addEventListener('DOMContentLoaded', () => document.querySelector('#consult-dialog').showModal());</script>
-@endif
+
+
 </body>
 </html>
