@@ -107,7 +107,11 @@ class ConsultationController extends Controller
         ]);
 
         try {
-            $notifier->send($message, timeout: 8);
+            $notifier->send($message);
+//            $notifier->send($message, timeout: 8);
+
+
+
         } catch (\Throwable $exception) {
             Log::warning('Не удалось доставить заявку на консультацию боба.рф во ВКонтакте.', [
                 'exception' => $exception::class,
@@ -123,8 +127,8 @@ class ConsultationController extends Controller
     {
         $orEmpty = fn (?string $value): string => filled($value) ? trim($value) : 'не указано';
 
-        return "Новая заявка на консультацию — боба.рф\n"
-            .'Вариант обращения: '.self::SERVICES[$data['service']]."\n"
+        return "Новая заявка на консультацию — ".$_SERVER['HTTP_HOST']."\n"
+            .'Вариант обращения: '.self::SERVICES[$data['service']]['name']." // ".( self::SERVICES[$data['service']]['price'] ?? '-' )."\n"
             .'Фамилия: '.trim($data['last_name'])."\n"
             .'Имя: '.trim($data['first_name'])."\n"
             .'ВКонтакте: '.trim($data['vk'])."\n"
