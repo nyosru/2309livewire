@@ -57,11 +57,11 @@ class ConsultationController extends Controller
             'service' => ['required', Rule::notIn(['none']), Rule::in(array_keys(self::SERVICES))],
             'last_name' => ['required', 'string', 'max:100'],
             'first_name' => ['required', 'string', 'max:100'],
-            'vk' => ['required', 'string', 'max:254'],
+            'vk' => ['nullable', 'string', 'max:254'],
             'tel' => ['required', 'string', 'max:254'],
-            'email' => ['nullable', 'string', 'max:254'],
-            'phone' => ['required', 'string', 'regex:/^\+?[0-9]{10,15}$/'],
-            'city' => ['required', 'string', 'max:120'],
+//            'email' => ['nullable', 'string', 'max:254'],
+//            'phone' => ['required', 'string', 'regex:/^\+?[0-9]{10,15}$/'],
+//            'city' => ['required', 'string', 'max:120'],
             'age' => ['required', 'integer', 'min:18', 'max:120'],
             'problem' => ['required', 'string', 'min:10', 'max:1000'],
             'previous_help' => ['nullable', 'string', 'max:300'],
@@ -69,7 +69,7 @@ class ConsultationController extends Controller
             'medications' => ['nullable', 'string', 'max:300'],
             'relatives' => ['nullable', 'string', 'max:300'],
             'start_time' => ['required', 'string', 'max:300'],
-            'source' => ['required', 'string', 'max:200'],
+            'source' => ['nullable', 'string', 'max:200'],
             'rules_confirm' => ['accepted'],
             'website' => ['nullable', 'max:0'],
         ], [
@@ -143,7 +143,7 @@ class ConsultationController extends Controller
             .'Медикаменты: '.$orEmpty($data['medications'] ?? null)."\n"
             .'Родственники на учёте у психиатра, психотерапевта, нарколога: '.$orEmpty($data['relatives'] ?? null)."\n"
             .'Когда планирует начать консультации: '.trim($data['start_time'])."\n"
-            .'Откуда узнал(а) о методе Макулова: '.trim($data['source'])."\n"
+            .'Откуда узнал(а): '.trim($data['source'])."\n"
             .'С правилами и условиями ознакомлен(а) и согласен(на): да';
     }
 }

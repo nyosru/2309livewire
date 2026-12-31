@@ -81,11 +81,11 @@
              @if(!old('service') || old('service') === 'none') hidden @endif>
             <section class="consult-step" aria-labelledby="consult-step-1">
                 <div class="consult-grid">
-                    <label>Имя
+                    <label><span>Имя <b class="text-red-800" >*</b></span>
                         <input name="first_name" type="text" autocomplete="given-name" required maxlength="100"
                                value="{{ old('first_name') }}">
                     </label>
-                    <label>Фамилия
+                    <label><span>Фамилия <b class="text-red-800" >*</b></span>
                         <input name="last_name" type="text" autocomplete="family-name" required maxlength="100"
                                value="{{ old('last_name') }}">
                     </label>
@@ -94,7 +94,7 @@
                                value="{{ old('vk') }}" placeholder="vk.ru/phpcatcom">
                             </div>
                     </label>
-                    <label class="consult-field-wide">Телефон для MAX
+                    <label class="consult-field-wide"><span>Телефон <b class="text-red-800" >*</b></span>
                         <input name="tel" type="text" required maxlength="254"
                                value="{{ old('tel') }}" placeholder="8-999-888-77-66">
                     </label>
@@ -110,19 +110,19 @@
                 <h2 class="consult-step-title" id="consult-step-2">Заполните информацию для&nbsp;принятия решения о&nbsp;проведении
                     диагностики:</h2>
                 <div class="consult-grid">
-                    <label>Номер телефона
-                        <input name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="22"
-                               value="{{ old('phone') }}" placeholder="+7 (___) ___-__-__" pattern="[+0-9()\s-]{10,22}">
-                    </label>
-                    <label>Город
-                        <input name="city" type="text" autocomplete="address-level2" required maxlength="120"
-                               value="{{ old('city') }}">
-                    </label>
-                    <label>Возраст
+{{--                    <label>Номер телефона--}}
+{{--                        <input name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="22"--}}
+{{--                               value="{{ old('phone') }}" placeholder="+7 (___) ___-__-__" pattern="[+0-9()\s-]{10,22}">--}}
+{{--                    </label>--}}
+{{--                    <label>Город--}}
+{{--                        <input name="city" type="text" autocomplete="address-level2" required maxlength="120"--}}
+{{--                               value="{{ old('city') }}">--}}
+{{--                    </label>--}}
+                    <label><span>Возраст <b class="text-red-800" >*</b></span>
                         <input name="age" type="number" inputmode="numeric" required min="18" max="120"
                                value="{{ old('age') }}">
                     </label>
-                    <label class="consult-field-wide">С&nbsp;чем конкретно хотите поработать?
+                    <label class="consult-field-wide"><span>С&nbsp;чем конкретно хотите поработать? <b class="text-red-800" >*</b></span>
                         <textarea name="problem" rows="4" required minlength="10" maxlength="1000"
                                   placeholder="Например, заикание при общении со значимыми людьми">{{ old('problem') }}</textarea>
                     </label>
@@ -145,7 +145,7 @@
                         <span class="consult-field-question">Есть ли у&nbsp;вас среди прямых родственников лица состоящие на&nbsp;учете у&nbsp;психиатра, психотерапевта, нарколога? Если да, то кто?</span>
                         <textarea name="relatives" rows="2" maxlength="300">{{ old('relatives') }}</textarea>
                     </label>
-                    <label class="consult-field-wide">Когда планируете начать консультации?
+                    <label class="consult-field-wide"><span>Когда планируете начать консультации? <b class="text-red-800" >*</b></span>
                         <span class="consult-field-hint">Дни недели, свободное время</span>
                         <textarea name="start_time" rows="2" required maxlength="300"
                                   placeholder="Дни недели, свободное время">{{ old('start_time') }}</textarea>
