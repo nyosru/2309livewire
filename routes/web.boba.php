@@ -82,10 +82,12 @@ $mainDomain = $isLocalHost
     : 'xn--80ahaef3df4ibx.xn--p1ai'; // дядясерёжа.рф
 
 Route::domain($mainDomain)->name('boba.')->group($boba);
+//    'дядясергей.рф', '',
+Route::domain('xn--c1abaeby0cg8jb.xn--p1ai')->name('boba0.')->group($boba);
 
 $aliasDomains = [
     'боба.рф', 'xn--80aba5c.xn--p1ai',
-    'дядясергей.рф', 'xn--c1abaeby0cg8jb.xn--p1ai',
+//    'дядясергей.рф', 'xn--c1abaeby0cg8jb.xn--p1ai',
     'дядясережа.рф', 'xn--80ahaeag2eg8jb.xn--p1ai',
 ];
 
