@@ -1,6 +1,17 @@
 <!doctype html>
 <html lang="ru">
 <head>
+
+    @php
+
+        if( isset($_SERVER['HTTP_HOST']) && $_SERVER['HTTP_HOST'] == 'xn--80aba5c.xn--p1ai' ){ $host = 'боба.рф'; }
+        else if( isset($_SERVER['HTTP_HOST']) && $_SERVER['HTTP_HOST'] == 'xn--80ahaef3df4ibx.xn--p1ai' ){ $host = 'дядяСерёжа.рф'; }
+//        elseif( isset($_SERVER['HTTP_HOST']) && $_SERVER['HTTP_HOST'] = 'xn--c1abaeby0cg8jb.xn--p1ai' ){ $host = '{{ $host }}'; }
+        else{ $host = 'ДядяСергей.рф'; }
+
+    @endphp
+
+
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Текст согласия — боба.рф</title>
@@ -10,31 +21,30 @@
     <link rel="icon" href="/boba/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/boba/apple-touch-icon.png">
     <link rel="stylesheet" href="/boba/site.css">
+    <link rel="stylesheet" href="/css/output.css?v={{ filemtime(public_path('css/output.css')) }}" />
 </head>
 <body>
-<header class="topbar wrap">
-    <a class="brand" href="/" aria-label="боба.рф — Сергей Бакланов">
-        <span class="brand-oval">боба.рф</span>
-        <span class="brand-copy"><strong>Сергей Бакланов</strong><small>психосоматика</small></span>
-    </a>
-    <a class="button button-small" href="/">На главную</a>
-</header>
+
+<x-boba.header host="{{ $host }}" zapis="da" />
 
 <main class="consent-page wrap" id="top">
     <p class="eyebrow"><span class="eyebrow-line"></span> ИНФОРМАЦИЯ ДЛЯ КЛИЕНТОВ</p>
-    <h1>Текст согласия</h1>
+    <h1 class="text-[2.5rem]">Текст согласия</h1>
 
     <section class="consent-instructions" aria-labelledby="consent-instructions-title">
         <h2 id="consent-instructions-title">Как оформить согласие</h2>
-        <p>Перепишите этот текст от руки на листе, укажите свои ФИО, поставьте подпись и покажите лист на видео,
-            зачитывая текст вслух.</p>
+        <p>1 - Перепишите этот текст от руки на листе ( укажите свои ФИО, поставьте подпись )
+            <br/>
+            2 - Покажите лист на видео,
+            <br/>
+            3 - Прочитайте текст вслух.</p>
     </section>
 
-    <aside class="consent-note">
-        Ознакомление с этой страницей само по себе не означает согласие. Разрешение на публикацию видео и переписки,
-        обработку персональных данных и сведений о здоровье следует получать отдельно, добровольно и с указанием
-        конкретных целей и перечня данных.
-    </aside>
+{{--    <aside class="consent-note">--}}
+{{--        Ознакомление с этой страницей само по себе не означает согласие. Разрешение на публикацию видео и переписки,--}}
+{{--        обработку персональных данных и сведений о здоровье следует получать отдельно, добровольно и с указанием--}}
+{{--        конкретных целей и перечня данных.--}}
+{{--    </aside>--}}
 
     <article class="consent-document">
         <p>Я, [фамилия, имя, отчество], находясь в здравом уме и твердой памяти, передаю Бакланову Сергею Сергеевичу

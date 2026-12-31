@@ -11,15 +11,23 @@
     <link rel="icon" href="/boba/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/boba/apple-touch-icon.png">
     <link rel="stylesheet" href="/boba/site.css">
+
+    <link rel="stylesheet" href="/css/output.css?v={{ filemtime(public_path('css/output.css')) }}" />
+
+    @php
+
+        if( isset($_SERVER['HTTP_HOST']) && $_SERVER['HTTP_HOST'] == 'xn--80aba5c.xn--p1ai' ){ $host = 'боба.рф'; }
+        else if( isset($_SERVER['HTTP_HOST']) && $_SERVER['HTTP_HOST'] == 'xn--80ahaef3df4ibx.xn--p1ai' ){ $host = 'дядяСерёжа.рф'; }
+//        elseif( isset($_SERVER['HTTP_HOST']) && $_SERVER['HTTP_HOST'] = 'xn--c1abaeby0cg8jb.xn--p1ai' ){ $host = '{{ $host }}'; }
+        else{ $host = 'ДядяСергей.рф'; }
+
+    @endphp
+
 </head>
 <body>
-<header class="topbar wrap">
-    <a class="brand" href="/" aria-label="боба.рф — Сергей Бакланов">
-        <span class="brand-oval">боба.рф</span>
-        <span class="brand-copy"><strong>Сергей Бакланов</strong><small>психосоматика</small></span>
-    </a>
-    <a class="button button-small" href="/">На главную</a>
-</header>
+
+
+<x-boba.header host="{{ $host }}" zapis="da"  />
 
 <main class="contact-page wrap">
     <p class="eyebrow"><span class="eyebrow-line"></span> СВЯЗЬ СО МНОЙ</p>

@@ -1,6 +1,17 @@
 <!doctype html>
 <html lang="ru">
 <head>
+
+    @php
+
+        if( isset($_SERVER['HTTP_HOST']) && $_SERVER['HTTP_HOST'] == 'xn--80aba5c.xn--p1ai' ){ $host = 'боба.рф'; }
+        else if( isset($_SERVER['HTTP_HOST']) && $_SERVER['HTTP_HOST'] == 'xn--80ahaef3df4ibx.xn--p1ai' ){ $host = 'дядяСерёжа.рф'; }
+//        elseif( isset($_SERVER['HTTP_HOST']) && $_SERVER['HTTP_HOST'] = 'xn--c1abaeby0cg8jb.xn--p1ai' ){ $host = '{{ $host }}'; }
+        else{ $host = 'ДядяСергей.рф'; }
+
+    @endphp
+
+
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -15,13 +26,9 @@
     <link rel="stylesheet" href="/css/output.css?v={{ filemtime(public_path('css/output.css')) }}" />
 </head>
 <body>
-<header class="topbar wrap">
-    <a class="brand" href="/" aria-label="{{ $host }} — Сергей Бакланов">
-        <span class="brand-oval">{{ $host }}</span>
-        {{--        <span class="brand-copy"><strong>Сергей Бакланов</strong><small>психосоматика</small></span>--}}
-    </a>
-    {{--    <a class="button button-small" href="/">На главную</a>--}}
-</header>
+
+<x-boba.header host="{{ $host }}" zapis="0" />
+
 
 <main class="consultation-page wrap">
     <p class="eyebrow"><span class="eyebrow-line"></span> ОНЛАЙН-КОНСУЛЬТАЦИЯ</p>
@@ -143,7 +150,7 @@
                         <textarea name="start_time" rows="2" required maxlength="300"
                                   placeholder="Дни недели, свободное время">{{ old('start_time') }}</textarea>
                     </label>
-                    <label class="consult-field-wide">Откуда вы узнали о&nbsp;методе Макулова?
+                    <label class="consult-field-wide">Откуда вы узнали о&nbsp;моём предложении?
                         <input name="source" type="text" required maxlength="200" value="{{ old('source') }}">
                     </label>
                 </div>
@@ -196,12 +203,12 @@
 
             <section class="consult-step" aria-labelledby="consult-step-4">
                 <p class="consult-step-number">Шаг 4</p>
-                <h2 class="consult-step-title" id="consult-step-4">Для активации и&nbsp;отправки заявки на&nbsp;диагностику,
-                    оплатите время работы Владимира Макулова. После этого он свяжется с&nbsp;вами лично по&nbsp;электронной
-                    почте.</h2>
+{{--                <h2 class="consult-step-title" id="consult-step-4">Для активации и&nbsp;отправки заявки на&nbsp;диагностику,--}}
+{{--                    оплатите время работы Бакланова Сергея. После этого он свяжется с&nbsp;вами лично по&nbsp;МАКСу электронной--}}
+{{--                    почте.</h2>--}}
 
-                <label class="honeypot" aria-hidden="true">Сайт<input name="website" tabindex="-1"
-                                                                      autocomplete="off"></label>
+{{--                <label class="honeypot" aria-hidden="true">Сайт<input name="website" tabindex="-1"--}}
+{{--                                                                      autocomplete="off"></label>--}}
 
                 <button class="button submit-button" type="submit">Отправить заявку <span>↗</span></button>
                 <small class="form-note">Нажимая «Отправить», вы соглашаетесь на использование данных только для ответа

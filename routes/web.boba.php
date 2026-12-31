@@ -7,6 +7,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 $boba = function () {
+
+
     Route::view('/', 'boba.index')->name('home');
     Route::view('/text-consent', 'boba.consent')->name('consent');
     Route::get('/contacts', fn () => view('boba.contacts'))->name('contacts');
@@ -18,7 +20,6 @@ $boba = function () {
     Route::post('/consultation', [ConsultationController::class, 'store'])
         ->middleware('throttle:5,1')
         ->name('consultation.store');
-
 
 
     // Boba admin auth

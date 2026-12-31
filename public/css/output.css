@@ -3136,6 +3136,11 @@ select {
   background-color: rgb(234 179 8 / var(--tw-bg-opacity, 1));
 }
 
+.bg-\[\#131d1c\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(19 29 28 / var(--tw-bg-opacity, 1));
+}
+
 .bg-opacity-50 {
   --tw-bg-opacity: 0.5;
 }
@@ -4113,6 +4118,14 @@ select {
   line-height: 1rem;
 }
 
+.text-\[10px\] {
+  font-size: 10px;
+}
+
+.text-\[2\.5rem\] {
+  font-size: 2.5rem;
+}
+
 .font-black {
   font-weight: 900;
 }
@@ -4523,6 +4536,19 @@ select {
 .text-yellow-800 {
   --tw-text-opacity: 1;
   color: rgb(133 77 14 / var(--tw-text-opacity, 1));
+}
+
+.text-\[\#87948b\] {
+  --tw-text-opacity: 1;
+  color: rgb(135 148 139 / var(--tw-text-opacity, 1));
+}
+
+.text-\[2\.5re\] {
+  color: 2.5re;
+}
+
+.text-\[2\.5rm\] {
+  color: 2.5rm;
 }
 
 .underline {
@@ -6265,6 +6291,14 @@ select {
 
   .md\:block {
     display: block;
+  }
+
+  .md\:inline-block {
+    display: inline-block;
+  }
+
+  .md\:inline {
+    display: inline;
   }
 
   .md\:\!flex {
