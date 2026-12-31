@@ -14,7 +14,7 @@ class ContactController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'name' => ['nullable', 'string', 'max:120'],
-            'email' => ['nullable', 'email', 'max:254', 'required_without:phone'],
+            'email' => ['nullable', 'string', 'max:254', 'required_without:phone'],
             'phone' => ['nullable', 'string', 'max:30', 'required_without:email'],
             'message' => ['required', 'string', 'min:10', 'max:3000'],
             'consent' => ['accepted'],

@@ -59,7 +59,7 @@
             <label>Ваше имя <span class="contact-optional">необязательно</span><input name="name" type="text" autocomplete="name" maxlength="120" value="{{ old('name') }}"></label>
             <div class="contact-inputs">
                 <label>Телефон <span class="contact-optional">если нет email</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" value="{{ old('phone') }}" placeholder="8-932-472-22-89"></label>
-                <label>Электронная почта <span class="contact-optional">если нет телефона</span><input name="email" type="email" autocomplete="email" maxlength="254" value="{{ old('email') }}" placeholder="name@example.ru"></label>
+                <label>Электронная почта <span class="contact-optional">если нет телефона</span><input name="email" type="text" autocomplete="email" maxlength="254" value="{{ old('email') }}" placeholder="name@example.ru"></label>
             </div>
             <label>Сообщение<textarea name="message" rows="5" required minlength="10" maxlength="3000" placeholder="Напишите ваш вопрос или сообщение">{{ old('message') }}</textarea></label>
             <label class="check-row contact-consent"><input type="checkbox" name="consent" value="1" required @checked(old('consent'))><span>Согласен(на), чтобы мои контактные данные и сообщение были переданы в рабочий аккаунт ВКонтакте для ответа на обращение.</span></label>

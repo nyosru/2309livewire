@@ -57,7 +57,9 @@ class ConsultationController extends Controller
             'service' => ['required', Rule::notIn(['none']), Rule::in(array_keys(self::SERVICES))],
             'last_name' => ['required', 'string', 'max:100'],
             'first_name' => ['required', 'string', 'max:100'],
-            'email' => ['required', 'email', 'max:254'],
+            'vk' => ['required', 'string', 'max:254'],
+            'tel' => ['required', 'string', 'max:254'],
+            'email' => ['nullable', 'string', 'max:254'],
             'phone' => ['required', 'string', 'regex:/^\+?[0-9]{10,15}$/'],
             'city' => ['required', 'string', 'max:120'],
             'age' => ['required', 'integer', 'min:18', 'max:120'],
@@ -76,8 +78,8 @@ class ConsultationController extends Controller
             'service.not_in' => 'Выберите вариант обращения.',
             'last_name.required' => 'Укажите фамилию.',
             'first_name.required' => 'Укажите имя.',
-            'email.required' => 'Укажите email.',
-            'email.email' => 'Проверьте email.',
+            'vk.required' => 'Укажите страницу ВКонтакте.',
+            'tel.required' => 'Укажите телефон для MAX.',
             'phone.required' => 'Укажите номер телефона.',
             'phone.regex' => 'Проверьте номер телефона.',
             'city.required' => 'Укажите город.',
@@ -101,7 +103,6 @@ class ConsultationController extends Controller
 
         Log::info('boba - consultation request', [
             'service' => $data['service'],
-            'email' => $data['email'],
             'phone' => $data['phone'],
         ]);
 
@@ -126,8 +127,10 @@ class ConsultationController extends Controller
             .'Вариант обращения: '.self::SERVICES[$data['service']]."\n"
             .'Фамилия: '.trim($data['last_name'])."\n"
             .'Имя: '.trim($data['first_name'])."\n"
-            .'Email: '.trim($data['email'])."\n"
+            .'ВКонтакте: '.trim($data['vk'])."\n"
+            .'Телефон для MAX: '.trim($data['tel'])."\n"
             .'Телефон: '.$data['phone']."\n"
+            .'Email: '.$orEmpty($data['email'] ?? null)."\n"
             .'Город: '.trim($data['city'])."\n"
             .'Возраст: '.$data['age']."\n"
             ."С чем хочет поработать:\n".trim($data['problem'])."\n"
