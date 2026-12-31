@@ -71,24 +71,6 @@
         }
     }
 
-    const consultationForm = document.querySelector('.consultation-form');
-    const consultationDetails = consultationForm?.querySelector('[data-consult-details]');
-    if (consultationForm && consultationDetails) {
-        const serviceFields = [...consultationForm.querySelectorAll('[name="service"]')];
-        const getServiceValue = () => {
-            const select = serviceFields.find((field) => field.tagName === 'SELECT');
-            if (select) return select.value;
-            const checked = serviceFields.find((field) => field.checked);
-            return checked ? checked.value : '';
-        };
-        const toggleDetails = () => {
-            const value = getServiceValue();
-            consultationDetails.hidden = !value || value === 'none';
-        };
-        serviceFields.forEach((field) => field.addEventListener('change', toggleDetails));
-        toggleDetails();
-    }
-
     // Поддерживает сессию и CSRF-токен, пока пользователь заполняет длинную форму.
     const keepaliveForm = document.querySelector('[data-form-keepalive]');
     if (keepaliveForm) {

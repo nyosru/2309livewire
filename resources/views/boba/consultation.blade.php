@@ -23,6 +23,7 @@
     <link rel="apple-touch-icon" href="/boba/apple-touch-icon.png">
     <link rel="stylesheet" href="/boba/site.css">
     <script src="/boba/site.js" defer></script>
+    <script src="/boba/alpine.min.js" defer></script>
     <link rel="stylesheet" href="/css/output.css?v={{ filemtime(public_path('css/output.css')) }}" />
 </head>
 <body>
@@ -35,14 +36,17 @@
     {{--    <h1>Запись на&nbsp;консультацию</h1>--}}
 
     @if(session('consultation_sent'))
-        <div class="contact-status" role="status">Спасибо! Заявка отправлена. Я свяжусь с вами по указанным контактам.
+        <div class="contact-status
+        bg-gradient-to-tr bg-from-green-600 to-yellow-400
+        " role="status">Спасибо! Заявка отправлена. Я свяжусь с вами по указанным контактам.
         </div>
     @elseif(session('consultation_error'))
         <div class="contact-status contact-status-error" role="alert">{{ session('consultation_error') }}</div>
     @endif
 
     <form method="post" action="{{ url('/consultation') }}" class="consultation-form"
-          data-form-keepalive="{{ url('/consultation/keepalive') }}">
+          data-form-keepalive="{{ url('/consultation/keepalive') }}"
+          x-data="{ service: @js(old('service', 'none')), prices: @js(array_map(fn ($service) => $service['price'] ?? 0, $services)) }">
         @csrf
 
         <section class="consult-step" aria-labelledby="consult-service-title">
@@ -52,16 +56,18 @@
                 @foreach($services as $key => $label)
                     <label class="
 {{--                    consult-service-option --}}
-                    w-full space-y-2">
+                        bg-gradient-to-tr from-green-100 to-blue-200
+                        rounded-md p-4
+                        w-full space-y-2">
 
                         <input type="radio" name="service" value="{{ $key }}"
+                               x-model="service"
                                required @checked(old('service', 'none') === $key)>
                         <span>{{ $label['name'] }}
                             @if( isset($label['price']) )
                                 <div
                                     style="text-align:right; font-weight: bold;">{{ $label['price'] == 0 ? 'Бесплатно' : number_format($label['price'], 0, ',', '`') . '₽' }}</div>
                             @endif
-
                         </span>
 
                     </label>
@@ -75,11 +81,12 @@
                 @endforeach</div>
         @endif
 
-        <p class="consult-step-number">Шаг 1</p>
 
-        <div class="consult-details" data-consult-details
-             @if(!old('service') || old('service') === 'none') hidden @endif>
+        <template x-if="service !== 'none'">
+            <div class="consult-details" data-consult-details>
             <section class="consult-step" aria-labelledby="consult-step-1">
+
+                <p class="consult-step-number">Шаг 1</p>
                 <div class="consult-grid">
                     <label><span>Имя <b class="text-red-800" >*</b></span>
                         <input name="first_name" type="text" autocomplete="given-name" required maxlength="100"
@@ -210,16 +217,24 @@
 {{--                <label class="honeypot" aria-hidden="true">Сайт<input name="website" tabindex="-1"--}}
 {{--                                                                      autocomplete="off"></label>--}}
 
+                <template x-if="(prices[service] ?? 0) > 0">
+                    <div class="mb-4 rounded-xl border border-amber-300 bg-amber-50 p-4 text-lg leading-relaxed text-[#534b34]">
+                        Сделайте перевод оплаты <strong x-text="prices[service]"></strong> руб. на карту 2204 3214 8022 6679 (в комментарии укажите свою фамилию)
+                    </div>
+                </template>
+
                 <button class="button submit-button" type="submit">Отправить заявку <span>↗</span></button>
                 <small class="form-note">Нажимая «Отправить», вы соглашаетесь на использование данных только для ответа
                     на&nbsp;эту заявку.</small>
             </section>
-        </div>
+            </div>
+        </template>
     </form>
 </main>
 
 <x-boba.footer :host="$host" />
 <x-boba.counter />
+
 
 </body>
 </html>
