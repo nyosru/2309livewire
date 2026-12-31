@@ -12,4 +12,5 @@
     </script>
     <noscript><div><img src="https://mc.yandex.ru/watch/116459906" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
     <!-- /Yandex.Metrika counter -->
+    777
 </span>
