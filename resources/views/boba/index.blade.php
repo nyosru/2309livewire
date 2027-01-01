@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" prefix="og: https://ogp.me/ns#">
 <head>
 
     @php
@@ -14,28 +14,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ $host }} — психосоматика Сергей Бакланов, Тюмень и онлайн</title>
-    <meta name="description"
-          content="Страх общения, выступлений или конкретных ситуаций, неуверенность и привычки, мешающие продуктивности? Обсудите с психосоматиком Сергеем Баклановым, подходит ли вам такой формат. Первая консультация бесплатная, без обязательств; стоимость дальнейшей работы обсуждается заранее.">
-    <link rel="canonical" href="https://{{ $host }}/">
-    <meta property="og:type" content="website">
-    <meta property="og:locale" content="ru_RU">
-    <meta property="og:site_name" content="{{ $host }}">
-    <meta property="og:title" content="{{ $host }} — психосоматика Сергей Бакланов">
-    <meta property="og:description"
-          content="Работа со страхами и привычными реакциями, развитие уверенности и продуктивности. Бесплатно обсудим ваш запрос; формат и стоимость дальнейшей работы — заранее, без обязательств.">
-    <meta property="og:url" content="https://{{ $host }}/">
-    <meta property="og:image" content="https://{{ $host }}/boba/og-preview.jpg?v=7">
-    <meta property="og:image:secure_url" content="https://{{ $host }}/boba/og-preview.jpg?v=7">
-    <meta property="og:image:type" content="image/jpeg">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Сергей Бакланов, психосоматика и приглашение на бесплатную консультацию">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ $host }} — психосоматика Сергей Бакланов">
-    <meta name="twitter:description"
-          content="Работа со страхами и привычными реакциями, развитие уверенности и продуктивности. Бесплатно обсудим ваш запрос; формат и стоимость дальнейшей работы — заранее, без обязательств.">
-    <meta name="twitter:image" content="https://{{ $host }}/boba/og-preview.jpg?v=7">
+    @include('boba.partials.meta', [
+        'siteName' => $host,
+        'pageTitle' => $host . ' — психосоматика Сергей Бакланов, Тюмень и онлайн',
+        'pageDescription' => 'Страх общения, выступлений или конкретных ситуаций, неуверенность и привычки, мешающие продуктивности? Обсудите с психосоматиком Сергеем Баклановым, подходит ли вам такой формат. Первая консультация бесплатная, без обязательств; стоимость дальнейшей работы обсуждается заранее.',
+        'ogTitle' => $host . ' — психосоматика Сергей Бакланов',
+        'ogDescription' => 'Работа со страхами и привычными реакциями, развитие уверенности и продуктивности. Бесплатно обсудим ваш запрос; формат и стоимость дальнейшей работы — заранее, без обязательств.',
+        'imageAlt' => 'Сергей Бакланов — психосоматика: страхи и фобии, тревога и стресс, уверенность; консультации по созвону в ВК и Zoom',
+    ])
     <meta name="theme-color" content="#111a1a">
     <link rel="icon" href="/boba/favicon.ico" sizes="32x32">
     <link rel="icon" href="/boba/favicon.svg" type="image/svg+xml">

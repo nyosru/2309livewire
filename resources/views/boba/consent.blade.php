@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" prefix="og: https://ogp.me/ns#">
 <head>
 
     @php
@@ -14,8 +14,14 @@
 
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Текст согласия — боба.рф</title>
-    <meta name="description" content="Текст согласия на работу с Сергеем Баклановым — боба.рф.">
+    @include('boba.partials.meta', [
+        'siteName' => $host,
+        'pageTitle' => 'Текст согласия — ' . $host,
+        'pageDescription' => 'Текст согласия на работу с Сергеем Баклановым — психосоматика онлайн и в Тюмени.',
+        'ogTitle' => 'Текст согласия — ' . $host,
+        'ogDescription' => 'Информация для клиентов: как оформить согласие на работу с Сергеем Баклановым.',
+        'imageAlt' => 'ДядяСергей.рф — психосоматика Сергей Бакланов',
+    ])
     <meta name="theme-color" content="#f5f6f1">
     <link rel="icon" href="/boba/favicon.ico" sizes="32x32">
     <link rel="icon" href="/boba/favicon.svg" type="image/svg+xml">

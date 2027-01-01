@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" prefix="og: https://ogp.me/ns#">
 <head>
 
     @php
@@ -15,8 +15,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Запись на консультацию — {{ $host }}</title>
-    <meta name="description" content="Запись на консультацию к Сергею Бакланову — психосоматика онлайн.">
+    @include('boba.partials.meta', [
+        'siteName' => $host,
+        'pageTitle' => 'Запись на консультацию — ' . $host,
+        'pageDescription' => 'Запись на консультацию к Сергею Бакланову — психосоматика онлайн. Первая консультация бесплатная, без обязательств.',
+        'ogTitle' => 'Запись на консультацию — ' . $host,
+        'ogDescription' => 'Психосоматика онлайн и в Тюмени. Оставьте заявку: обсудим запрос, формат и стоимость дальнейшей работы заранее.',
+        'imageAlt' => 'Запись на консультацию к Сергею Бакланову — психосоматика онлайн',
+    ])
     <meta name="theme-color" content="#f5f6f1">
     <link rel="icon" href="/boba/favicon.ico" sizes="32x32">
     <link rel="icon" href="/boba/favicon.svg" type="image/svg+xml">

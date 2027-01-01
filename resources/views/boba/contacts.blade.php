@@ -1,19 +1,6 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" prefix="og: https://ogp.me/ns#">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Контакты — боба.рф</title>
-    <meta name="description" content="Контакты Сергея Бакланова: электронная почта, телефон и форма сообщения.">
-    <meta name="theme-color" content="#f5f6f1">
-    <link rel="icon" href="/boba/favicon.ico" sizes="32x32">
-    <link rel="icon" href="/boba/favicon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/boba/apple-touch-icon.png">
-    <link rel="stylesheet" href="/boba/site.css">
-
-    <link rel="stylesheet" href="/css/output.css?v={{ filemtime(public_path('css/output.css')) }}" />
-
     @php
 
         if( isset($_SERVER['HTTP_HOST']) && $_SERVER['HTTP_HOST'] == 'xn--80aba5c.xn--p1ai' ){ $host = 'боба.рф'; }
@@ -22,6 +9,25 @@
         else{ $host = 'ДядяСергей.рф'; }
 
     @endphp
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    @include('boba.partials.meta', [
+        'siteName' => $host,
+        'pageTitle' => 'Контакты — ' . $host,
+        'pageDescription' => 'Контакты Сергея Бакланова: телефон, MAX и форма сообщения.',
+        'ogTitle' => 'Контакты — ' . $host,
+        'ogDescription' => 'Свяжитесь с Сергеем Баклановым: телефон, MAX или форма на сайте.',
+        'imageAlt' => 'Контакты Сергея Бакланова — психосоматика онлайн и в Тюмени',
+    ])
+    <meta name="theme-color" content="#f5f6f1">
+    <link rel="icon" href="/boba/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/boba/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/boba/apple-touch-icon.png">
+    <link rel="stylesheet" href="/boba/site.css">
+
+    <link rel="stylesheet" href="/css/output.css?v={{ filemtime(public_path('css/output.css')) }}" />
 
 </head>
 <body>
