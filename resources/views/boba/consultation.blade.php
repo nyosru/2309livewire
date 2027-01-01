@@ -46,7 +46,12 @@
 
     <form method="post" action="{{ url('/consultation') }}" class="consultation-form"
           data-form-keepalive="{{ url('/consultation/keepalive') }}"
-          x-data="{ service: @js(old('service', 'none')), prices: @js(array_map(fn ($service) => $service['price'] ?? 0, $services)) }">
+          x-data="{ service: @js(old('service', 'none')), prices: @js(array_map(fn ($service) => $service['price'] ?? 0, $services)) }"
+          x-init="$watch('service', (value) => {
+              if ((prices[value] ?? 0) > 0) {
+                  $nextTick(() => $refs.step1?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+              }
+          })">
         @csrf
 
         <section class="consult-step" aria-labelledby="consult-service-title">
@@ -84,7 +89,7 @@
 
         <template x-if="service !== 'none'">
             <div class="consult-details" data-consult-details>
-            <section class="consult-step" aria-labelledby="consult-step-1">
+            <section class="consult-step" aria-labelledby="consult-step-1" x-ref="step1">
 
                 <p class="consult-step-number">Шаг 1</p>
                 <div class="consult-grid">
