@@ -8,7 +8,7 @@
     if (request()->getPathInfo() === '/') {
         $metaUrl .= '/';
     }
-    $metaImagePath = $imagePath ?? '/boba/og-preview-3.jpg';
+    $metaImagePath = $imagePath ?? '/boba/og-preview-4.jpg';
     $metaImageUrl = preg_match('~^https?://~i', $metaImagePath)
         ? $metaImagePath
         : url($metaImagePath);
