@@ -49,10 +49,6 @@ class ConsultationController extends Controller
 
     public function store(Request $request, VkNotifierService $notifier)
     {
-        if (is_string($request->input('phone'))) {
-            $request->merge(['phone' => preg_replace('/[^+0-9]/u', '', $request->input('phone'))]);
-        }
-
         $validator = Validator::make($request->all(), [
             'service' => ['required', Rule::notIn(['none']), Rule::in(array_keys(self::SERVICES))],
             'last_name' => ['required', 'string', 'max:100'],
@@ -103,7 +99,7 @@ class ConsultationController extends Controller
 
         Log::info('boba - consultation request', [
             'service' => $data['service'],
-            'phone' => $data['phone'],
+            'tel' => $data['tel'],
         ]);
 
         try {
@@ -131,11 +127,8 @@ class ConsultationController extends Controller
             .'Вариант обращения: '.self::SERVICES[$data['service']]['name']." // ".( self::SERVICES[$data['service']]['price'] ?? '-' )."\n"
             .'Фамилия: '.trim($data['last_name'])."\n"
             .'Имя: '.trim($data['first_name'])."\n"
-            .'ВКонтакте: '.trim($data['vk'])."\n"
+            .'ВКонтакте: '.$orEmpty($data['vk'] ?? null)."\n"
             .'Телефон для MAX: '.trim($data['tel'])."\n"
-            .'Телефон: '.$data['phone']."\n"
-            .'Email: '.$orEmpty($data['email'] ?? null)."\n"
-            .'Город: '.trim($data['city'])."\n"
             .'Возраст: '.$data['age']."\n"
             ."С чем хочет поработать:\n".trim($data['problem'])."\n"
             .'К кому уже обращались: '.$orEmpty($data['previous_help'] ?? null)."\n"
@@ -143,7 +136,7 @@ class ConsultationController extends Controller
             .'Медикаменты: '.$orEmpty($data['medications'] ?? null)."\n"
             .'Родственники на учёте у психиатра, психотерапевта, нарколога: '.$orEmpty($data['relatives'] ?? null)."\n"
             .'Когда планирует начать консультации: '.trim($data['start_time'])."\n"
-            .'Откуда узнал(а): '.trim($data['source'])."\n"
+            .'Откуда узнал(а): '.$orEmpty($data['source'] ?? null)."\n"
             .'С правилами и условиями ознакомлен(а) и согласен(на): да';
     }
 }
