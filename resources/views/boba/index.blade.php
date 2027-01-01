@@ -32,6 +32,7 @@
     <script>window.dataLayer = window.dataLayer || [];</script>
     <script src="/boba/site.js" defer></script>
 
+    <meta name="yandex-verification" content="ee1a2d1df46ff82d" />
 </head>
 
 <body>
